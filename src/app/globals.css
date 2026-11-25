@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+/* MindEase design tokens — "Modern Medical Wellness" */
+@theme {
+  --color-sage: #8faf9d;
+  --color-teal: #254d4a;
+  --color-teal-deep: #1b3a38;
+  --color-cream: #f7f5ef;
+  --color-mint: #e7f0ea;
+  /* Darker sage for small text: meets WCAG AA 4.5:1 on cream, mint and white. */
+  --color-sage-ink: #4a6e5c;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-arabic: var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-soft: 0 1px 2px rgb(37 77 74 / 0.04), 0 8px 24px -12px rgb(37 77 74 / 0.18);
+  --shadow-lift: 0 2px 4px rgb(37 77 74 / 0.05), 0 18px 40px -16px rgb(37 77 74 / 0.28);
+
+  --animate-fade-up: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-breathe: breathe 8s ease-in-out infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(14px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes breathe {
+    0%,
+    100% {
+      transform: scale(0.94);
+      opacity: 0.75;
+    }
+    50% {
+      transform: scale(1.04);
+      opacity: 1;
+    }
+  }
+}
+
+html {
+  background-color: var(--color-cream);
+  color: var(--color-teal);
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+}
+
+/* Arabic pages use IBM Plex Sans Arabic with slightly more generous leading */
+html[lang="ar"] body {
+  font-family: var(--font-arabic);
+  line-height: 1.75;
+}
+
+::selection {
+  background-color: var(--color-sage);
+  color: var(--color-teal-deep);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-teal);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Keep in-page anchors clear of the sticky header */
+[id] {
+  scroll-margin-top: 6rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

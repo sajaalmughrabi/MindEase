@@ -1,0 +1,1122 @@
+{
+  "meta": {
+    "title": "MindEase",
+    "description": "Digital psychological first aid and mental wellness platform for university students."
+  },
+  "common": {
+    "skipToContent": "Skip to main content",
+    "language": "Language",
+    "switchLanguage": "Switch language",
+    "mainNav": "Main navigation"
+  },
+  "notFound": {
+    "meta": "Page not found",
+    "eyebrow": "Error 404",
+    "title": "We couldn't find that page",
+    "text": "The page may have moved, or the address may be mistyped. You can continue from one of these pages.",
+    "home": "Go to the homepage",
+    "urgent": "Need help now? Go to SOS Relief"
+  },
+  "header": {
+    "homeLabel": "MindEase home",
+    "tagline": "Wellness for students",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "mobileNav": "Mobile navigation"
+  },
+  "nav": {
+    "home": "Home",
+    "sos": "SOS Relief",
+    "stressCheck": "Stress Check",
+    "calmHub": "Calm & Culture Hub",
+    "referral": "Safe Referral",
+    "about": "About & References"
+  },
+  "home": {
+    "hero": {
+      "eyebrow": "Psychological first aid for university students",
+      "title": "Your Mental Health Matters.",
+      "description": "MindEase is a calm, bilingual space where you can find mental wellness resources, simple steps for difficult moments, and guidance toward trusted support — whenever you need it during your university journey.",
+      "primaryCta": "I Need Help Now",
+      "secondaryCta": "Explore Resources",
+      "highlights": ["No sign-up required", "Available in Arabic and English"],
+      "visualCaption": "Take a slow breath"
+    },
+    "quickAccess": {
+      "eyebrow": "Start here",
+      "title": "Find the support that fits this moment",
+      "description": "Choose where you'd like to begin. Each space is designed to be simple, private, and easy to use.",
+      "open": "Open",
+      "cards": {
+        "sos": "Simple steps to help you through a difficult moment, right now.",
+        "stressCheck": "A short self-reflection on how you've been feeling lately. It is not a diagnosis.",
+        "calmHub": "Breathing, relaxation, and culturally rooted resources for everyday calm.",
+        "referral": "Guidance on reaching trusted, professional support when you need more help."
+      }
+    },
+    "wellness": {
+      "eyebrow": "A gentle reminder",
+      "title": "Reaching out is a sign of strength.",
+      "body": "University life brings new pressures — exams, deadlines, distance from home, and big decisions. Feeling overwhelmed sometimes is part of being human. You don't have to wait until things feel unbearable to look after your wellbeing or to talk to someone.",
+      "points": [
+        {
+          "title": "You are not alone",
+          "text": "Many students go through difficult periods. Talking about it is a healthy first step."
+        },
+        {
+          "title": "Small steps count",
+          "text": "A short pause, a slow breath, or a conversation with someone you trust can make a difference."
+        },
+        {
+          "title": "Ask early",
+          "text": "Seeking support early can make challenges feel more manageable."
+        }
+      ]
+    },
+    "safety": {
+      "title": "Important safety notice",
+      "body": "MindEase is an educational and initial-support resource. It does not provide diagnosis or treatment and is not a substitute for care from a qualified mental health professional.",
+      "emergency": "If you or someone else is in immediate danger, contact your local emergency services right away."
+    }
+  },
+  "sos": {
+    "meta": {
+      "title": "SOS Relief",
+      "description": "Simple, optional breathing and grounding exercises for moments of stress or overwhelm, with clear guidance on where to get urgent help."
+    },
+    "intro": {
+      "eyebrow": "SOS Relief",
+      "title": "Let's take this one moment at a time.",
+      "description": "This page offers a few simple, optional exercises to help you pause when stress, anxiety, or strong emotions feel like too much. Go at your own pace and use only what feels right for you.",
+      "stopAnytime": "You can stop any exercise at any time. There is no right or wrong way to do this.",
+      "tocLabel": "On this page",
+      "emergency": {
+        "title": "In immediate danger or unable to stay safe?",
+        "text": "These exercises are not a response to an emergency. Contact your local emergency services now.",
+        "link": "See urgent help guidance"
+      }
+    },
+    "toc": {
+      "breathing": "Breathing",
+      "grounding": "Grounding",
+      "checkIn": "Check-in",
+      "nextSteps": "Next steps",
+      "urgent": "Urgent help"
+    },
+    "breathing": {
+      "title": "Guided breathing",
+      "description": "Follow the circle and the words at a pace that feels comfortable. Nothing starts until you press Start.",
+      "instructions": [
+        "Sit or stand in a position that feels comfortable. You can keep your eyes open.",
+        "Breathe in gently as the circle grows.",
+        "Breathe out slowly as the circle gets smaller.",
+        "Breathe naturally. Don't force or hold your breath. If you feel dizzy or uncomfortable, stop and breathe normally."
+      ],
+      "instructionsTitle": "How it works",
+      "paceLabel": "Choose a pace",
+      "paces": {
+        "slow": "Slower",
+        "steady": "Steady",
+        "short": "Shorter"
+      },
+      "paceDetail": "In {in} s · Out {out} s",
+      "phases": {
+        "ready": "Press Start when you're ready",
+        "in": "Breathe in",
+        "out": "Breathe out",
+        "paused": "Paused"
+      },
+      "secondsLeft": "{seconds} s",
+      "cycles": "Breaths completed: {count}",
+      "start": "Start",
+      "pause": "Pause",
+      "resume": "Resume",
+      "reset": "Reset",
+      "calmVisual": "Still visual (no movement)",
+      "calmVisualHint": "Turned on automatically if your device is set to reduce motion. The text and countdown still guide you."
+    },
+    "grounding": {
+      "title": "5-4-3-2-1 grounding",
+      "description": "This exercise invites you to bring your attention to the present moment by noticing your surroundings, one sense at a time.",
+      "noAnswers": "You don't need to type or share anything. Just notice, silently.",
+      "progress": "Step {current} of {total}",
+      "steps": [
+        {
+          "title": "5 things you can see",
+          "prompt": "Look around you slowly. Notice five things you can see: a color, a shape, light, or shadow."
+        },
+        {
+          "title": "4 things you can feel",
+          "prompt": "Notice four things you can feel: your feet on the floor, the texture of your clothes, the seat supporting you, or the air on your skin."
+        },
+        {
+          "title": "3 things you can hear",
+          "prompt": "Listen carefully. Notice three sounds, near or far, loud or quiet."
+        },
+        {
+          "title": "2 things you can smell",
+          "prompt": "Notice two things you can smell. If nothing stands out, you can think of two smells you like."
+        },
+        {
+          "title": "1 thing you can taste",
+          "prompt": "Notice one thing you can taste. If nothing comes to mind, notice the taste in your mouth right now, or take a sip of water."
+        }
+      ],
+      "doneTitle": "You've reached the end of the exercise.",
+      "doneText": "Take a moment to notice how you feel now. You can repeat it anytime, or move on whenever you're ready.",
+      "back": "Back",
+      "next": "Next",
+      "finish": "Finish",
+      "restart": "Start again"
+    },
+    "checkIn": {
+      "title": "Emotional check-in",
+      "question": "What are you feeling right now?",
+      "note": "This is only a moment to notice, not a test or an assessment. Your choice is not saved or sent anywhere.",
+      "options": {
+        "overwhelmed": "Overwhelmed",
+        "anxious": "Anxious",
+        "sad": "Sad",
+        "angry": "Angry",
+        "lonely": "Lonely",
+        "notSure": "Not sure"
+      },
+      "responses": {
+        "overwhelmed": "When a lot is happening at once, everything can feel like too much. It may help to focus only on the next small step.",
+        "anxious": "Anxiety can show up in your thoughts and in your body. Slow breathing or grounding are options you can try here, if they feel right.",
+        "sad": "Sadness is a natural human feeling. Be gentle with yourself, and consider letting someone you trust know how you're doing.",
+        "angry": "Anger is a valid feeling. Taking a pause before acting or replying can give you some space.",
+        "lonely": "Feeling alone is hard. Reaching out to one person, such as a friend, a family member, or someone at your university, can be a good start.",
+        "notSure": "It's okay not to know exactly what you're feeling. Simply noticing that something feels off is already a step."
+      },
+      "safetyReminder": "If your feelings become too intense, or you are worried about your safety, please see the urgent help guidance below.",
+      "clear": "Clear selection"
+    },
+    "nextSteps": {
+      "title": "Small next steps",
+      "description": "If it feels right, you might try one of these. There is no right order, and it's okay if they don't change how you feel straight away.",
+      "items": {
+        "comfortable": {
+          "title": "Find a comfortable spot",
+          "text": "Sit somewhere you feel comfortable and, if possible, a little quieter."
+        },
+        "water": {
+          "title": "Drink some water",
+          "text": "Take a few slow sips of water."
+        },
+        "trusted": {
+          "title": "Contact someone you trust",
+          "text": "Send a message or call a friend, family member, or someone you feel safe with."
+        },
+        "break": {
+          "title": "Take a short break",
+          "text": "Step away from studying or screens for a few minutes, if you can."
+        },
+        "professional": {
+          "title": "Seek professional support",
+          "text": "A qualified professional, such as a counselor at your university, can offer support that goes beyond self-help.",
+          "link": "Go to Safe Referral"
+        }
+      }
+    },
+    "urgent": {
+      "title": "Urgent help",
+      "lead": "If you or someone else is in immediate danger, may hurt themselves or someone else, or cannot stay safe:",
+      "actions": [
+        "Contact your local emergency services right away.",
+        "Or go to the nearest hospital emergency department.",
+        "Reach out to someone you trust and tell them what is happening. Try not to stay alone."
+      ],
+      "note": "Breathing and grounding exercises are not a response to an emergency. Getting help from people and emergency services comes first."
+    },
+    "disclaimer": {
+      "title": "About this page",
+      "text": "MindEase offers general educational self-support. This page is not emergency care, diagnosis, therapy, or a replacement for professional help. All exercises are optional and you can stop at any time. Nothing you select or do on this page is saved or sent anywhere."
+    },
+    "sources": {
+      "title": "Sources and further reading",
+      "note": "Listed for further reading. These sources do not review or endorse MindEase or the specific exercises on this page.",
+      "opensInNewTab": "(opens in a new tab)",
+      "items": {
+        "zuj": {
+          "publisher": "Al-Zaytoonah University of Jordan, Faculty of Nursing",
+          "description": "Faculty news describing an awareness activity on understanding and expressing emotions and on stress-coping strategies such as deep breathing and time management."
+        },
+        "whoPfa": {
+          "publisher": "World Health Organization, War Trauma Foundation and World Vision International (2011)",
+          "description": "A WHO guide to psychological first aid: humane, supportive, and practical help for people in distress after serious crisis events."
+        },
+        "emro": {
+          "publisher": "WHO Regional Office for the Eastern Mediterranean",
+          "description": "A WHO EMRO resource on coping with stress, which includes grounding exercises."
+        }
+      }
+    }
+  },
+  "stress": {
+    "meta": {
+      "title": "Stress Check",
+      "description": "A short, optional self-reflection on stress over the past two weeks, with supportive next steps. Not a diagnosis or a clinical assessment."
+    },
+    "intro": {
+      "eyebrow": "Stress Check",
+      "title": "A gentle check-in with yourself",
+      "description": "This short reflection invites you to notice how stress may have been showing up in your life recently, and suggests a few supportive next steps you can choose from.",
+      "facts": [
+        "Completely optional. You can stop at any time.",
+        "There are no right or wrong answers.",
+        "It is not a diagnosis or a clinical assessment.",
+        "Your answers are not saved or sent anywhere."
+      ],
+      "time": "8 questions · about 2 minutes"
+    },
+    "start": {
+      "title": "Ready when you are",
+      "period": "The questions are about the past two weeks.",
+      "privacy": "Your answers stay only on this page while it is open. Closing or refreshing the page clears them.",
+      "button": "Begin reflection"
+    },
+    "sosShortcut": {
+      "text": "Need support right now? You don't have to finish this first.",
+      "link": "Go to SOS Relief"
+    },
+    "scales": {
+      "frequency": {
+        "never": "Never",
+        "sometimes": "Sometimes",
+        "often": "Often",
+        "almostAlways": "Almost always"
+      },
+      "support": {
+        "well": "Well supported",
+        "somewhat": "Somewhat supported",
+        "slightly": "Slightly supported",
+        "notAtAll": "Not supported at all"
+      },
+      "breaks": {
+        "almostAlways": "Almost always",
+        "often": "Often",
+        "sometimes": "Sometimes",
+        "rarely": "Rarely or never"
+      }
+    },
+    "questions": {
+      "workload": {
+        "area": "Academic pressure",
+        "text": "In the past two weeks, how often have you felt pressure from coursework, assignments, or exams?"
+      },
+      "relax": {
+        "area": "Relaxing",
+        "text": "In the past two weeks, how often have you found it hard to relax?"
+      },
+      "sleep": {
+        "area": "Sleep",
+        "text": "In the past two weeks, how often has stress or worry affected your sleep?"
+      },
+      "concentration": {
+        "area": "Concentration",
+        "text": "In the past two weeks, how often have you had difficulty concentrating on your studies or daily tasks?"
+      },
+      "overwhelmed": {
+        "area": "Responsibilities",
+        "text": "In the past two weeks, how often have you felt overwhelmed by your responsibilities?"
+      },
+      "tension": {
+        "area": "Tension or irritability",
+        "text": "In the past two weeks, how often have you felt tense or easily irritated?"
+      },
+      "support": {
+        "area": "Support from others",
+        "text": "In the past two weeks, how supported have you felt by friends, family, or others around you?"
+      },
+      "breaks": {
+        "area": "Breaks and self-care",
+        "text": "In the past two weeks, how often have you been able to take breaks or do things that help you recharge?"
+      }
+    },
+    "quiz": {
+      "progress": "Question {current} of {total}",
+      "previous": "Previous",
+      "next": "Next",
+      "toReview": "Review answers",
+      "backToReview": "Save and return to review",
+      "required": "Please choose an answer to continue. You can also stop at any time."
+    },
+    "review": {
+      "title": "Review your answers",
+      "description": "You can change any answer before seeing your reflection.",
+      "change": "Change",
+      "changeLabel": "Change answer: {question}",
+      "seeSummary": "See my reflection"
+    },
+    "results": {
+      "title": "Your reflection",
+      "intro": "This is an informal summary based on your answers. It is not a score, a measurement, or a diagnosis.",
+      "summaries": {
+        "low": {
+          "title": "Stress seems less prominent in your answers",
+          "text": "Based on your answers, stress didn't come up often over the past two weeks. Experiences change over time, so you are welcome to check in with yourself again whenever you like."
+        },
+        "some": {
+          "title": "Some stress experiences appear regularly",
+          "text": "Your answers suggest that some stress-related experiences have been coming up regularly. This is common during university life, and small, practical steps may help you look after yourself."
+        },
+        "several": {
+          "title": "Stress appears to be affecting several areas of daily life",
+          "text": "Your answers suggest that stress has been showing up in several parts of your daily life recently. You don't have to manage this alone. Talking with someone you trust, or with a qualified counselor, could be a helpful option."
+        }
+      },
+      "whyTitle": "Why this summary appeared",
+      "whyCount": "You chose “often”, “almost always”, or a similar answer for {count} of {total} questions.",
+      "whyNone": "You didn't choose “often”, “almost always”, or a similar answer for any of the questions.",
+      "areasLabel": "Areas that came up:",
+      "ruleTitle": "How the summary is chosen",
+      "rule": "This is a simple, open pattern, not a scientific score. It counts the questions where you chose “often”, “almost always”, or a similar answer: 0–1 leads to the first summary, 2–4 to the second, and 5 or more to the third.",
+      "nextStepsTitle": "Suggestions you might find helpful",
+      "nextStepsIntro": "These suggestions are optional. Take what feels useful and leave the rest.",
+      "recs": {
+        "workload": {
+          "title": "Break big tasks into smaller steps",
+          "text": "Try listing what's due, splitting larger tasks into small pieces, and planning realistic study sessions with breaks in between."
+        },
+        "relax": {
+          "title": "Make a little space to unwind",
+          "text": "If it feels right, you could try the guided breathing exercise in SOS Relief.",
+          "link": "Try guided breathing"
+        },
+        "sleep": {
+          "title": "Build a consistent wind-down routine",
+          "text": "Going to bed and waking up at similar times, and having a calm routine before sleep, such as putting screens away, may help you rest."
+        },
+        "concentration": {
+          "title": "Study in short, focused blocks",
+          "text": "Working in short blocks with brief breaks, and keeping distractions out of reach, may make tasks feel more manageable."
+        },
+        "overwhelmed": {
+          "title": "Choose one manageable next action",
+          "text": "When everything feels like a lot, pick just one small thing you can do next, and let the rest wait for now.",
+          "link": "See small next steps"
+        },
+        "tension": {
+          "title": "Give yourself a pause",
+          "text": "A short walk, some gentle stretching, or a quiet moment before responding to others may help ease some tension.",
+          "link": "Explore Calm & Culture Hub"
+        },
+        "support": {
+          "title": "Reach out to someone you trust",
+          "text": "Consider sending a message to a friend, a family member, or someone at your university. You don't need to explain everything to reconnect."
+        },
+        "breaks": {
+          "title": "Plan small breaks for yourself",
+          "text": "Even a few minutes doing something you enjoy counts. You might schedule short breaks the same way you schedule study time.",
+          "link": "Explore Calm & Culture Hub"
+        },
+        "dailyLife": {
+          "title": "Consider talking with a professional",
+          "text": "Speaking with a qualified counselor or healthcare professional, for example through your university, can offer support that goes beyond self-help.",
+          "link": "Go to Safe Referral"
+        },
+        "general": {
+          "title": "Keep making room for what helps you",
+          "text": "Notice the habits and people that support you, and keep making time for them, especially during busy periods."
+        }
+      },
+      "exploreTitle": "Explore more on MindEase",
+      "changeAnswers": "Change my answers",
+      "startAgain": "Start again",
+      "resetNote": "Starting again clears all of your answers."
+    },
+    "safety": {
+      "title": "Your safety comes first",
+      "limits": "This reflection cannot assess immediate danger and does not replace professional support.",
+      "urgent": "If you or someone else may hurt themselves or someone else, or cannot stay safe, contact your local emergency services, go to the nearest emergency department, and reach out to someone you trust.",
+      "sos": "You can open SOS Relief at any time, even in the middle of this reflection.",
+      "link": "Go to SOS Relief"
+    },
+    "limitations": {
+      "title": "Limitations",
+      "items": [
+        "This questionnaire was written for MindEase for educational purposes. It is not a validated psychological assessment or screening tool, and it is not adapted from one.",
+        "The summaries come from a simple count of your answers. They are not clinical categories and do not measure any condition.",
+        "It looks only at the past two weeks and at a few areas of life, so it cannot capture your full experience.",
+        "The summary does not decide whether you need treatment. Only a qualified professional can provide an assessment."
+      ]
+    },
+    "sources": {
+      "title": "References and further reading",
+      "note": "These sources offer general guidance on coping with stress. They did not develop, review, or validate this questionnaire, and they do not endorse MindEase.",
+      "opensInNewTab": "(opens in a new tab)",
+      "items": {
+        "whoDwm": {
+          "publisher": "World Health Organization (2020)",
+          "description": "An illustrated WHO self-help guide with practical skills for coping with stress."
+        },
+        "zuj": {
+          "publisher": "Al-Zaytoonah University of Jordan, Faculty of Nursing",
+          "description": "Faculty news describing a student awareness activity on emotions and stress-coping strategies such as deep breathing and time management."
+        }
+      }
+    }
+  },
+  "calmHub": {
+    "meta": {
+      "title": "Calm & Culture Hub",
+      "description": "A bilingual library of educational articles on stress, sleep, emotions, self-care, social support, stigma, and seeking help, for university students."
+    },
+    "intro": {
+      "eyebrow": "Calm & Culture Hub",
+      "title": "A calm library for everyday well-being",
+      "description": "Short, practical articles on common challenges in university life, with self-care ideas and clearly marked sources. Read at your own pace.",
+      "note": "Educational content only, not therapy or medical treatment."
+    },
+    "search": {
+      "label": "Search articles",
+      "placeholder": "Search by title or topic, e.g. sleep, exams",
+      "clear": "Clear search"
+    },
+    "filters": {
+      "label": "Filter by category",
+      "all": "All topics"
+    },
+    "categories": {
+      "academic": "Academic Stress & Exam Anxiety",
+      "sleep": "Sleep & Healthy Routines",
+      "stress": "Managing Everyday Stress",
+      "emotions": "Emotional Awareness",
+      "selfCare": "Self-Care & Healthy Habits",
+      "social": "Social Support & Communication",
+      "stigma": "Mental Health Awareness & Stigma",
+      "help": "When to Seek Professional Help"
+    },
+    "results": {
+      "zero": "No articles found",
+      "one": "1 article",
+      "two": "{count} articles",
+      "few": "{count} articles",
+      "many": "{count} articles",
+      "other": "{count} articles"
+    },
+    "empty": {
+      "title": "No articles match your search",
+      "text": "Try a different word, or show all topics.",
+      "reset": "Show all articles"
+    },
+    "card": {
+      "read": "Read article",
+      "minutes": "{minutes} min read"
+    },
+    "article": {
+      "backToLibrary": "Back to the library",
+      "breadcrumb": "Breadcrumb",
+      "library": "Library",
+      "onThisPage": "In this article",
+      "understanding": "Understanding the topic",
+      "evidence": "What the sources say",
+      "evidenceNote": "These points summarize what each cited source reports. Research findings come from specific groups of students and may not apply to everyone.",
+      "strategies": "Practical strategies",
+      "strategiesNote": "These are general educational suggestions, not findings from the studies cited above. Choose what feels useful for you.",
+      "example": "An example from student life",
+      "exampleNote": "This is a fictional, illustrative example.",
+      "help": "When professional support may help",
+      "sources": "Sources and further reading",
+      "related": "Related articles",
+      "opensInNewTab": "(opens in a new tab)",
+      "zujBadge": "Al-Zaytoonah University",
+      "kinds": {
+        "research": "Research study",
+        "guidance": "WHO guidance",
+        "activity": "University educational activity"
+      }
+    },
+    "support": {
+      "title": "More support on MindEase",
+      "sos": {
+        "title": "SOS Relief",
+        "text": "Breathing and grounding exercises for difficult moments."
+      },
+      "stressCheck": {
+        "title": "Stress Check",
+        "text": "A short, private self-reflection on recent stress."
+      },
+      "referral": {
+        "title": "Safe Referral",
+        "text": "Guidance on reaching professional support."
+      }
+    },
+    "disclaimer": {
+      "title": "About this library",
+      "text": "These articles are for general education. They are not therapy, diagnosis, or medical treatment, and self-care does not replace professional care. Your searches are processed in your browser and are not saved or sent, and MindEase does not use analytics or tracking."
+    },
+    "urgent": {
+      "title": "Need help now?",
+      "text": "If you or someone else is in immediate danger, may hurt themselves or someone else, or cannot stay safe, contact local emergency services, go to the nearest emergency department, and reach out to someone you trust.",
+      "link": "Go to SOS Relief"
+    }
+  },
+  "referral": {
+    "meta": {
+      "title": "Safe Referral",
+      "description": "Verified mental health and safety contacts in Jordan for university students, with guidance on seeking professional help, emergencies, and confidentiality."
+    },
+    "intro": {
+      "eyebrow": "Safe Referral",
+      "title": "Find trusted support in Jordan",
+      "description": "A short directory of official services that can help when you need more than self-help, from your university's counseling office to Ministry of Health services and emergency help.",
+      "verifiedNote": "We only list contacts we could confirm on official pages. Details were last checked on {date}."
+    },
+    "emergency": {
+      "title": "In immediate danger?",
+      "text": "If you or someone else is in immediate danger, may hurt themselves or someone else, or cannot stay safe, call 911 or go to the nearest hospital emergency department. If you can, stay with someone you trust.",
+      "call": "Call 911"
+    },
+    "toc": {
+      "label": "On this page",
+      "directory": "Support directory",
+      "steps": "How to seek help",
+      "confidentiality": "Confidentiality",
+      "sources": "Sources"
+    },
+    "directory": {
+      "title": "Support directory",
+      "description": "Services are grouped by type. Tap a phone number to call it on your phone."
+    },
+    "groups": {
+      "emergency": "Emergency",
+      "university": "At Al-Zaytoonah University",
+      "health": "Ministry of Health services",
+      "protection": "Safety and protection"
+    },
+    "labels": {
+      "contact": "Contact",
+      "details": "What the official source says",
+      "call": "Call {number}",
+      "noPhone": "No phone number or opening hours were published on the official pages we checked.",
+      "source": "Source",
+      "sources": "Sources",
+      "opensInNewTab": "(opens in a new tab)"
+    },
+    "phoneLabels": {
+      "main": "Main line",
+      "hotline": "Hotline",
+      "emergency": "Emergency",
+      "extensions": "University main line, Deanship of Student Affairs extensions: {ext}"
+    },
+    "services": {
+      "emergency911": {
+        "name": "Unified Emergency Service: 911",
+        "description": "Jordan's unified emergency number. Call if someone is in immediate danger, may hurt themselves or someone else, or needs urgent medical help.",
+        "facts": [
+          "Listed by the Public Security Directorate among its essential phone numbers as the unified emergency service (خدمة الطوارئ الموحد): 911."
+        ],
+        "note": "You can also go directly to the nearest hospital emergency department."
+      },
+      "zujCounseling": {
+        "name": "Psychological and Social Counseling Section, Al-Zaytoonah University",
+        "description": "The university's Deanship of Student Affairs provides psychological counseling for students and staff.",
+        "facts": [
+          "Free of charge, according to the university.",
+          "Hours stated by the university: daily, 8:00 a.m. to 4:00 p.m.",
+          "Location: the psychological counseling office in the Deanship of Student Affairs building, opposite the university health center.",
+          "The university states that every case is handled in strict confidentiality.",
+          "Listed services include receiving students facing psychological or social difficulties, individual counseling sessions, an individual plan for each case, and awareness lectures."
+        ],
+        "note": "The phone number is the university's main line; the Deanship of Student Affairs extensions are listed on its contact page. Hours may differ during holidays, so consider calling before you visit."
+      },
+      "mohHotline": {
+        "name": "Ministry of Health: hotline and main line",
+        "description": "Official contact numbers published by Jordan's Ministry of Health. These are general Ministry lines, not a dedicated mental health crisis line.",
+        "facts": [
+          "The Ministry's website lists its hotline (الخط الساخن): 06 5004545.",
+          "Main line: 06 5200230. Listed working hours: Sunday to Thursday, 8:00 a.m. to 3:00 p.m."
+        ],
+        "note": "You can use these lines to ask about Ministry of Health services, including where to access mental health care."
+      },
+      "ncmhClinics": {
+        "name": "National Center for Mental Health: Amman Psychiatric Consultation Clinics",
+        "description": "The National Center for Mental Health sits under the Ministry of Health and is tasked with delivering mental health services. Its Amman Psychiatric Consultation Clinics provide specialized psychiatric and consultation care.",
+        "facts": [
+          "Location reported by the Ministry of Health in August 2026: the Sports City (Al-Madina Al-Riyadiya) area of Amman.",
+          "The Ministry reported five clinics that receive new cases and regular monthly follow-up visits.",
+          "In August 2026 the Minister of Health directed that the clinics be moved to a new, more suitable building, so the location may change."
+        ],
+        "note": "Contact the Ministry of Health hotline to confirm the current location and how to get an appointment."
+      },
+      "familyProtection": {
+        "name": "Family Protection Department, Public Security Directorate",
+        "description": "A department of the Public Security Directorate, listed among its essential phone numbers. It may be relevant if you are affected by violence or abuse within the family.",
+        "facts": [
+          "Listed by the Public Security Directorate as إدارة حماية الأسرة (Family Protection Department): 06 5800500."
+        ],
+        "note": "If anyone is in immediate danger, call 911."
+      }
+    },
+    "notListed": {
+      "title": "Why some numbers are not listed",
+      "text": "Other phone numbers for mental health lines in Jordan circulate online, but we could not confirm them on official pages, and some sources contradict each other. To avoid sending you to a wrong number, we have left them out. If you are unsure where to start, your university counseling office or the Ministry of Health hotline can direct you."
+    },
+    "steps": {
+      "title": "How to seek professional help",
+      "intro": "Reaching out can feel hard. These steps may make it easier.",
+      "items": [
+        {
+          "title": "Choose where to start",
+          "text": "For non-urgent support, your university counseling office is often the easiest first step. You can also ask a doctor or the Ministry of Health about mental health services."
+        },
+        {
+          "title": "Prepare a few notes",
+          "text": "Write down what you have noticed, how long it has been happening, and what you would like help with. You don't need to have the right words."
+        },
+        {
+          "title": "Make contact",
+          "text": "Call, or visit during the listed hours. It is okay to say, \"I'm not sure where to start, can you help me?\""
+        },
+        {
+          "title": "Ask your questions",
+          "text": "You can ask what the service offers, whether there is a cost, how appointments work, and how your information will be kept confidential."
+        },
+        {
+          "title": "Bring support if it helps",
+          "text": "Some people find it easier to attend a first appointment with a trusted friend or family member."
+        }
+      ]
+    },
+    "confidentiality": {
+      "title": "Confidentiality and privacy",
+      "items": [
+        {
+          "title": "Ask about confidentiality",
+          "text": "Before or at your first session, you can ask who will see your information and when, if ever, it might be shared. Services may have limits to confidentiality, for example when someone's safety is at serious risk."
+        },
+        {
+          "title": "At Al-Zaytoonah University",
+          "text": "The university states that every counseling case is handled in strict confidentiality. Its description of the service also lists, as part of follow-up, contacting a student's family and their faculty. If this concerns you, ask the counselor how and when that happens."
+        },
+        {
+          "title": "On MindEase",
+          "text": "MindEase does not ask for or store your personal information. Tapping a phone number opens your phone's calling app; MindEase is not notified and receives nothing. See the Privacy Policy for details."
+        }
+      ]
+    },
+    "explore": {
+      "title": "More support on MindEase",
+      "sos": "Breathing and grounding exercises for difficult moments.",
+      "stressCheck": "A short, private self-reflection on recent stress.",
+      "calmHub": "Educational articles on stress, sleep, emotions, and seeking help."
+    },
+    "disclaimer": {
+      "title": "About this directory",
+      "text": "MindEase is not affiliated with the services listed and cannot guarantee their availability. Contact details, hours, and locations can change; confirm with the service before visiting. This page offers information only and is not medical advice."
+    },
+    "sources": {
+      "title": "Sources",
+      "note": "Every contact above was taken from these official pages on {date}.",
+      "opensInNewTab": "(opens in a new tab)",
+      "items": {
+        "psdPhones": {
+          "publisher": "Public Security Directorate, Jordan",
+          "description": "Official list of essential phone numbers, including the unified emergency service (911) and the Family Protection Department."
+        },
+        "zujDepartments": {
+          "publisher": "Al-Zaytoonah University of Jordan, Deanship of Student Affairs",
+          "description": "Description of the Psychological and Social Counseling Section: free service, hours, location, confidentiality, and listed tasks."
+        },
+        "zujContact": {
+          "publisher": "Al-Zaytoonah University of Jordan, Deanship of Student Affairs",
+          "description": "University main line and Deanship of Student Affairs extensions."
+        },
+        "mohHome": {
+          "publisher": "Ministry of Health, Jordan",
+          "description": "Ministry homepage listing its hotline."
+        },
+        "mohNcmhNews": {
+          "publisher": "Ministry of Health, Jordan",
+          "description": "News item (22 August 2026) on the Amman Psychiatric Consultation Clinics of the National Center for Mental Health; the page also lists the Ministry's main line and working hours."
+        },
+        "whoNcmh": {
+          "publisher": "World Health Organization",
+          "description": "Describes the National Center for Mental Health as sitting under the Ministry of Health and tasked with delivering mental health services."
+        }
+      }
+    }
+  },
+  "about": {
+    "meta": {
+      "title": "About MindEase",
+      "description": "What MindEase is, why it exists, how it works, its limitations, and the sources behind its educational content."
+    },
+    "hero": {
+      "eyebrow": "About MindEase",
+      "tagline": "Your Mental Health Matters.",
+      "description": "MindEase is a digital psychological first aid and mental wellness platform for university students, available in Arabic and English."
+    },
+    "toc": {
+      "label": "On this page",
+      "overview": "Overview",
+      "problem": "The challenge",
+      "mission": "Vision and mission",
+      "objectives": "Objectives",
+      "audience": "Who it is for",
+      "features": "Platform features",
+      "principles": "Design principles",
+      "limitations": "Limitations",
+      "academic": "Academic context",
+      "references": "References"
+    },
+    "overview": {
+      "title": "Project overview",
+      "paragraphs": [
+        "MindEase brings together simple self-support exercises, a short self-reflection tool, an educational library, and a directory of verified support services in one calm, bilingual space.",
+        "It is designed for moments when a student wants to understand what they are feeling, try a practical step, or find out where to get professional help."
+      ]
+    },
+    "problem": {
+      "title": "The challenge students may face",
+      "intro": "University life can bring new pressures. Students may experience:",
+      "items": [
+        "Academic pressure from coursework, assignments, deadlines, and clinical training.",
+        "Exam anxiety: worry, tension, or physical discomfort before or during tests.",
+        "Everyday stress from finances, family responsibilities, relationships, or the future.",
+        "Sleep difficulties linked to late study, irregular schedules, work, or worry.",
+        "Barriers to seeking support, such as stigma, uncertainty about where to go, or concerns about confidentiality."
+      ],
+      "note": "These descriptions are general and educational. MindEase does not make claims about how common these experiences are. Where the site mentions specific research findings, the study is cited."
+    },
+    "mission": {
+      "title": "Vision and mission",
+      "visionLabel": "Vision",
+      "vision": "A university experience in which students feel able to look after their mental well-being and to ask for help without hesitation.",
+      "missionLabel": "Mission",
+      "mission": "To offer students clear, carefully sourced educational content, optional self-support tools, and an easy path to verified professional support, in both Arabic and English."
+    },
+    "objectives": {
+      "title": "Objectives",
+      "items": [
+        "Improve mental health awareness among university students.",
+        "Provide accessible, bilingual educational resources.",
+        "Offer optional immediate self-support exercises.",
+        "Help students reflect on their recent stress experiences.",
+        "Make verified professional support easier to find.",
+        "Encourage appropriate and timely help-seeking."
+      ]
+    },
+    "audience": {
+      "title": "Who MindEase is for",
+      "text": "MindEase is for university students in general, at any university. The Safe Referral directory focuses on services in Jordan, and it includes Al-Zaytoonah University of Jordan's documented counseling service as one example of on-campus support."
+    },
+    "features": {
+      "title": "Platform features",
+      "items": {
+        "sos": {
+          "text": "Optional guided breathing, a 5-4-3-2-1 grounding exercise, an emotional check-in, small next steps, and clear urgent-help guidance.",
+          "link": "Open SOS Relief"
+        },
+        "stressCheck": {
+          "text": "A short, private, step-by-step self-reflection on the past two weeks, with an informal summary and optional suggestions. It is not a diagnosis.",
+          "link": "Open Stress Check"
+        },
+        "calmHub": {
+          "text": "A searchable library of eight bilingual articles on stress, sleep, emotions, self-care, social support, stigma, and seeking help, each with cited sources.",
+          "link": "Open Calm & Culture Hub"
+        },
+        "referral": {
+          "text": "A directory of support services in Jordan whose contact details were confirmed on official pages, with guidance on seeking help and confidentiality.",
+          "link": "Open Safe Referral"
+        }
+      }
+    },
+    "principles": {
+      "title": "Design principles",
+      "items": [
+        {
+          "title": "Accessibility",
+          "text": "Semantic structure, keyboard navigation, visible focus, readable text, and respect for reduced-motion settings."
+        },
+        {
+          "title": "Bilingual by design",
+          "text": "Every page is available in Arabic and English, with full right-to-left and left-to-right layouts."
+        },
+        {
+          "title": "Privacy-conscious",
+          "text": "No accounts, no analytics, and no tracking. Answers and selections stay on the page and are never stored or sent."
+        },
+        {
+          "title": "Non-judgmental language",
+          "text": "Calm, respectful wording that avoids labels, blame, and alarming messages."
+        },
+        {
+          "title": "Safety first",
+          "text": "Urgent-help guidance is easy to reach from every section, and no exercise or questionnaire stands in the way of getting help."
+        }
+      ]
+    },
+    "limitations": {
+      "title": "Limitations",
+      "items": [
+        "MindEase is an educational resource, not a clinical service.",
+        "It does not diagnose, treat, or replace professional care.",
+        "Stress Check is a custom reflection tool written for MindEase. It is not a validated psychological assessment.",
+        "SOS Relief exercises are optional self-support activities, not emergency care or therapy.",
+        "Safe Referral directory information can change and must be verified periodically.",
+        "The educational content, including the Arabic text, should undergo professional review."
+      ]
+    },
+    "academic": {
+      "title": "Academic context",
+      "paragraphs": [
+        "Parts of MindEase's educational content draw on published nursing research involving Al-Zaytoonah University of Jordan: a study of stress and coping among nursing students (Yehia et al., 2016), a study of sleep among the university's nursing students (Suleiman et al., 2013), and a progressive muscle relaxation study co-authored by a member of the Faculty of Nursing (Toqan et al., 2022). A Faculty of Nursing activity on students' mental health awareness also informed the content.",
+        "World Health Organization guidance supplements this material where university sources do not cover a topic."
+      ],
+      "disclaimer": "Citing this work does not mean that Al-Zaytoonah University of Jordan sponsors, endorses, operates, or developed MindEase. None of the cited sources developed, reviewed, or validated the Stress Check questionnaire."
+    },
+    "referencesTeaser": {
+      "title": "References",
+      "text": "Every source used across MindEase is listed in APA 7 style and grouped by type: research studies, international guidance, Jordanian government sources, and university pages.",
+      "link": "View all {count} references"
+    }
+  },
+  "references": {
+    "meta": {
+      "title": "References",
+      "description": "All sources used across MindEase, in APA 7 style: research studies, WHO guidance, Jordanian government sources, and Al-Zaytoonah University pages."
+    },
+    "intro": {
+      "eyebrow": "About & References",
+      "title": "References",
+      "description": "This page lists every source used across MindEase, grouped by type, with the sections and articles that use each one.",
+      "style": "References follow APA 7th edition where the necessary information is available. Web pages that may change include the date we accessed them. Missing details, such as authors or dates, are not filled in.",
+      "stressCheckNote": "None of these sources developed, reviewed, or validated the MindEase Stress Check questionnaire. Citing a source does not mean it endorses MindEase.",
+      "count": "{count} references"
+    },
+    "groups": {
+      "research": {
+        "title": "Research studies",
+        "description": "Journal articles reporting original research."
+      },
+      "guidance": {
+        "title": "International guidance",
+        "description": "Official publications and web pages from the World Health Organization."
+      },
+      "government": {
+        "title": "Jordanian government and healthcare sources",
+        "description": "Official pages of the Public Security Directorate and the Ministry of Health, used for Safe Referral."
+      },
+      "university": {
+        "title": "University pages and activities",
+        "description": "Institutional web pages and news from Al-Zaytoonah University of Jordan."
+      }
+    },
+    "labels": {
+      "peerReviewed": "Peer-reviewed",
+      "zuj": "Al-Zaytoonah University",
+      "usedIn": "Used in",
+      "citedIn": "Cited in articles",
+      "note": "Note",
+      "opensInNewTab": "(opens in a new tab)",
+      "backToAbout": "Back to About MindEase",
+      "jump": "Jump to"
+    },
+    "notes": {
+      "emro": "This page returned an error (HTTP 502) every time we tried to open it, most recently on 24 November 2026. Its title comes from a search index, and its content could not be re-checked.",
+      "zujSleep": "Details were confirmed on the journal's article page (abstract). The full text and the journal's peer-review process were not reviewed.",
+      "toqan": "One co-author (M. Z. Malak) is affiliated with the Faculty of Nursing at Al-Zaytoonah University of Jordan, according to the Europe PMC record. This was a single-group study without a comparison group.",
+      "pfa": "The WHO page confirms the title and the publication date (2 October 2011). The co-publishing organizations are taken from WHO's publication records.",
+      "mohNews": "The title ends with an ellipsis (…), exactly as published on the Ministry's website. The English text in brackets is our translation.",
+      "zujPages": "Institutional web page with no publication date shown."
+    }
+  },
+  "privacy": {
+    "meta": {
+      "title": "Privacy Policy",
+      "description": "How MindEase handles information: what is processed, what stays in your browser, the single language cookie, server logs, external links, and your choices."
+    },
+    "intro": {
+      "eyebrow": "Privacy",
+      "title": "Privacy Policy",
+      "lastUpdated": "Last updated: {date}",
+      "description": "This policy explains how the MindEase website handles information. It describes how the website actually works as of the date above."
+    },
+    "glance": {
+      "title": "At a glance",
+      "items": [
+        "No accounts, no sign-up, and no forms that send your information anywhere.",
+        "No analytics, advertising, or tracking tools.",
+        "Stress Check answers and SOS Relief selections stay in your browser. They are not sent to MindEase or saved.",
+        "One small cookie stores your language choice, and only if you use the language switcher.",
+        "Like any website, the server that delivers MindEase receives standard technical information when your browser requests a page."
+      ]
+    },
+    "toc": "Contents",
+    "cookieTable": {
+      "caption": "Cookie used by MindEase",
+      "name": "Name",
+      "purpose": "Purpose",
+      "set": "When it is set",
+      "duration": "Duration",
+      "value": "Content",
+      "row": {
+        "purpose": "Remembers whether you chose Arabic or English.",
+        "set": "Only when you use the language switcher.",
+        "duration": "1 year, or until you delete it.",
+        "value": "\"en\" or \"ar\" only."
+      }
+    },
+    "sections": [
+      {
+        "id": "introduction",
+        "title": "1. Introduction and purpose",
+        "body": [
+          "MindEase is an educational mental wellness website for university students. This policy explains what information is processed when you use it, what is not, and the choices you have.",
+          "We have written it to match how the website is built. If the website changes in a way that affects your privacy, this policy will be updated."
+        ],
+        "list": []
+      },
+      {
+        "id": "collect",
+        "title": "2. Information MindEase collects",
+        "body": [
+          "MindEase does not ask you to create an account or to provide your name, email address, phone number, student ID, or any other identifying details. The website has no database, and it does not include analytics, advertising, or tracking tools.",
+          "The following information is processed:"
+        ],
+        "list": [
+          "Technical request information: when your browser loads a page, the server that delivers MindEase receives standard information such as your IP address, the page requested, the time, and details about your browser. See section 7.",
+          "Your browser's language setting: on your first visit, the server reads this setting to choose Arabic or English. It is not stored.",
+          "A language preference cookie, only if you use the language switcher. See section 6."
+        ]
+      },
+      {
+        "id": "voluntary",
+        "title": "3. Information you enter",
+        "body": [
+          "The interactive features (Stress Check, the SOS Relief exercises and emotional check-in, and the Calm & Culture Hub search box) run entirely in your browser. What you select or type is used on the page to show you results, and it is not sent to MindEase or to anyone else.",
+          "There are no free-text fields that submit information. The library search box filters articles on your device; your search words are not sent to the server and are not added to the page address."
+        ],
+        "list": []
+      },
+      {
+        "id": "stress-check",
+        "title": "4. Stress Check answers",
+        "body": [
+          "Your Stress Check answers are held only in the temporary memory of the open page. The summary and suggestions are calculated in your browser."
+        ],
+        "list": [
+          "Answers are not sent to a server and are not saved in cookies, local storage, or any other storage.",
+          "They are cleared when you choose \"Start again\", refresh the page, or close it.",
+          "While the tab stays open, your browser may keep the page in memory (for example, if you go back to it). On a shared device, close the tab when you have finished."
+        ]
+      },
+      {
+        "id": "sos",
+        "title": "5. SOS Relief interactions",
+        "body": [
+          "The breathing exercise, the grounding steps, and the emotional check-in work entirely in your browser. Your chosen pace, your progress, and any feeling you select are not sent, saved, or logged by MindEase, and they are cleared when you leave or refresh the page."
+        ],
+        "list": []
+      },
+      {
+        "id": "storage",
+        "title": "6. Browser storage and cookies",
+        "body": [
+          "MindEase does not use local storage, session storage, or other browser databases. It sets no third-party cookies, and the website's fonts are served from MindEase's own server rather than from an external font service.",
+          "MindEase uses one first-party cookie, described in the table below. It is sent to the server with each page request so that the site opens in your chosen language. It is not used for tracking or advertising.",
+          "If you never use the language switcher, this cookie is not created. You can delete it at any time in your browser settings; the site will then choose the language from your browser's language setting."
+        ],
+        "list": []
+      },
+      {
+        "id": "logs",
+        "title": "7. Server logs and hosting",
+        "body": [
+          "To deliver a web page, the server must receive your browser's request, which includes technical information such as your IP address, the address of the page, the time, and your browser type. MindEase's own code does not save this information to a database or send it to analytics services.",
+          "However, the hosting provider that runs the website may record this kind of information in server logs, for example for operation and security. Such logs are handled under the provider's own policies and retention periods, which MindEase does not control.",
+          "At the time of writing, MindEase has not yet been published with a public hosting provider. When it is, this section will be updated to name the provider and link to its privacy information."
+        ],
+        "list": []
+      },
+      {
+        "id": "external",
+        "title": "8. External links and third-party websites",
+        "body": [
+          "MindEase links to external websites, such as research publishers, the World Health Organization, Jordanian government websites, and Al-Zaytoonah University of Jordan. These links open in a new tab and are set so that your browser does not tell the other site which MindEase page you came from.",
+          "Once you visit another website, its own privacy policy applies. That site may collect information about your visit, and MindEase has no control over this."
+        ],
+        "list": []
+      },
+      {
+        "id": "phone",
+        "title": "9. Phone links",
+        "body": [
+          "Phone numbers in Safe Referral are links that open your device's phone or calling app. MindEase is not notified when you tap a number and receives no information about the call.",
+          "If you make a call, it is handled by your phone provider and by the service you contact, under their own practices. Your device and provider may keep a record of the call."
+        ],
+        "list": []
+      },
+      {
+        "id": "retention",
+        "title": "10. Data retention and deletion",
+        "body": [],
+        "list": [
+          "Stress Check answers and SOS Relief selections: kept only while the page is open, and cleared when you start again, refresh, or close it.",
+          "Language cookie: up to 1 year, unless you delete it sooner in your browser settings.",
+          "Server logs: kept, if at all, according to the hosting provider's policies. MindEase cannot promise that such logs will be deleted on request."
+        ]
+      },
+      {
+        "id": "security",
+        "title": "11. Security",
+        "body": [
+          "Because MindEase does not collect or store your answers, there is very little information about you that could be exposed. Even so, no website or internet connection can be guaranteed to be completely secure.",
+          "When published, MindEase is intended to be served over an encrypted connection (HTTPS). The language cookie contains only a language code. On shared or public devices, close the tab after use and consider using a private browsing window."
+        ],
+        "list": []
+      },
+      {
+        "id": "audience",
+        "title": "12. Intended audience and children's privacy",
+        "body": [
+          "MindEase is intended for university students. It is not designed for children. MindEase does not ask for personal information from anyone, including children."
+        ],
+        "list": []
+      },
+      {
+        "id": "updates",
+        "title": "13. Changes to this policy",
+        "body": [
+          "This policy will be updated when the way MindEase handles information changes, for example when a hosting provider is chosen or a new feature is added. The \"Last updated\" date at the top shows when it was last revised."
+        ],
+        "list": []
+      },
+      {
+        "id": "contact",
+        "title": "14. Your choices, contact, and questions",
+        "body": [
+          "You can use MindEase without providing any personal information. Your choices include:"
+        ],
+        "list": [
+          "Not using the language switcher, so the language cookie is never created, or deleting it at any time.",
+          "Blocking cookies or clearing this site's data in your browser settings. The site will still work.",
+          "Using a private browsing window, especially on shared devices.",
+          "Skipping any exercise or question. Every feature is optional."
+        ]
+      }
+    ],
+    "contact": {
+      "title": "Privacy contact",
+      "text": "A privacy contact and a responsible organization for MindEase have not yet been designated. Until they are, there is no channel on this website for privacy requests. Because MindEase does not keep accounts or store your answers, it holds no profile about you to access or delete. When a contact is designated, it will be published on this page."
+    },
+    "related": {
+      "title": "Related",
+      "about": "About MindEase",
+      "references": "References"
+    }
+  },
+  "footer": {
+    "tagline": "A digital psychological first aid and mental wellness space for university students.",
+    "exploreHeading": "Explore",
+    "infoHeading": "Information",
+    "about": "About MindEase",
+    "references": "References",
+    "privacy": "Privacy",
+    "disclaimer": "For education and initial support only. Not a diagnostic or treatment service.",
+    "rights": "MindEase"
+  }
+}
