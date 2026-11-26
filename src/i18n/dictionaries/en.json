@@ -1017,7 +1017,7 @@
         "title": "6. Browser storage and cookies",
         "body": [
           "MindEase does not use local storage, session storage, or other browser databases. It sets no third-party cookies, and the website's fonts are served from MindEase's own server rather than from an external font service.",
-          "MindEase uses one first-party cookie, described in the table below. It is sent to the server with each page request so that the site opens in your chosen language. It is not used for tracking or advertising.",
+          "MindEase uses one first-party cookie, described in the table below. It is sent to the server with each page request so that the site opens in your chosen language, and your browser also reads it to keep that language when you use Back or Forward. It is not used for tracking or advertising.",
           "If you never use the language switcher, this cookie is not created. You can delete it at any time in your browser settings; the site will then choose the language from your browser's language setting."
         ],
         "list": []

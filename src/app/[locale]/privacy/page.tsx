@@ -12,7 +12,7 @@ import { Container } from "@/components/ui/Container";
  * Date this policy was last reviewed against the implementation.
  * Update it whenever data handling changes (hosting provider, cookies, storage, forms, analytics).
  */
-const LAST_UPDATED = "2026-11-24";
+const LAST_UPDATED = "2026-11-25";
 
 function formatDate(locale: Locale, iso: string): string {
   return new Intl.DateTimeFormat(locale === "ar" ? "ar-JO-u-nu-latn" : "en-GB", {
