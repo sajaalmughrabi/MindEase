@@ -24,6 +24,7 @@ import { fill } from "@/lib/format";
 import { localizedHref } from "@/lib/navigation";
 import { references } from "@/content/references";
 import { Container } from "@/components/ui/Container";
+import { HeroBackdrop } from "@/components/media/HeroBackdrop";
 import { LogoMark } from "@/components/brand/Logo";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/about">): Promise<Metadata> {
@@ -68,11 +69,8 @@ export default async function AboutPage({ params }: PageProps<"/[locale]/about">
   return (
     <>
       {/* Hero */}
-      <section aria-labelledby="about-title" className="relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_60%_at_90%_0%,rgb(143_175_157/0.2),transparent_70%)] rtl:-scale-x-100"
-        />
+      <section aria-labelledby="about-title" className="relative isolate overflow-hidden">
+        <HeroBackdrop photo="blueSunrise" locale={locale} />
         <Container className="relative py-14 sm:py-20">
           <p className="text-sm font-semibold text-sage-ink ltr:uppercase ltr:tracking-[0.14em]">{t.hero.eyebrow}</p>
           <div className="mt-4 flex items-center gap-4">

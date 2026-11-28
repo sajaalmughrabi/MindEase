@@ -9,6 +9,18 @@
     "switchLanguage": "Switch language",
     "mainNav": "Main navigation"
   },
+  "media": {
+    "play": "Play video: {title}",
+    "duration": "{seconds} s",
+    "soundNote": "Starts muted. You can turn sound on in the player.",
+    "loading": "Loading video…",
+    "error": "This video can't be played in your browser.",
+    "credit": "Video:",
+    "photoCredit": "Photo:",
+    "creditsTitle": "Photo and video credits",
+    "creditsIntro": "All photos and videos in MindEase are stored on MindEase's own server, so viewing them sends no request to another website. Each one was released by its creator under CC0 1.0 (a public domain dedication) on Wikimedia Commons. Credits are listed with thanks, although CC0 does not require them.",
+    "kind": { "photo": "Photo", "video": "Video" }
+  },
   "notFound": {
     "meta": "Page not found",
     "eyebrow": "Error 404",
@@ -22,7 +34,15 @@
     "tagline": "Wellness for students",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "mobileNav": "Mobile navigation"
+    "mobileNav": "Mobile navigation",
+    "tabBar": "App navigation",
+    "tabs": {
+      "home": "Home",
+      "calmHub": "Calm",
+      "sos": "SOS",
+      "stressCheck": "Check-in",
+      "referral": "Support"
+    }
   },
   "nav": {
     "home": "Home",
@@ -34,19 +54,13 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "Psychological first aid for university students",
       "title": "Your Mental Health Matters.",
       "description": "MindEase is a calm, bilingual space where you can find mental wellness resources, simple steps for difficult moments, and guidance toward trusted support — whenever you need it during your university journey.",
       "primaryCta": "I Need Help Now",
       "secondaryCta": "Explore Resources",
-      "highlights": ["No sign-up required", "Available in Arabic and English"],
-      "visualCaption": "Take a slow breath"
+      "highlights": ["No sign-up required", "Available in Arabic and English"]
     },
     "quickAccess": {
-      "eyebrow": "Start here",
-      "title": "Find the support that fits this moment",
-      "description": "Choose where you'd like to begin. Each space is designed to be simple, private, and easy to use.",
-      "open": "Open",
       "cards": {
         "sos": "Simple steps to help you through a difficult moment, right now.",
         "stressCheck": "A short self-reflection on how you've been feeling lately. It is not a diagnosis.",
@@ -77,6 +91,87 @@
       "title": "Important safety notice",
       "body": "MindEase is an educational and initial-support resource. It does not provide diagnosis or treatment and is not a substitute for care from a qualified mental health professional.",
       "emergency": "If you or someone else is in immediate danger, contact your local emergency services right away."
+    },
+    "dashboard": {
+      "greeting": {
+        "default": "Welcome",
+        "morning": "Good morning",
+        "afternoon": "Good afternoon",
+        "evening": "Good evening"
+      },
+      "mood": {
+        "title": "How are you feeling right now?",
+        "subtitle": "Pick the weather that's closest to your mood, and we'll suggest a gentle place to start.",
+        "privacy": "Your choice stays on this screen. It isn't saved or sent anywhere.",
+        "groupLabel": "Your mood right now",
+        "options": {
+          "clear": "Calm",
+          "bright": "Okay",
+          "cloudy": "Low",
+          "rainy": "Stressed",
+          "stormy": "Overwhelmed"
+        },
+        "suggestions": {
+          "clear": {
+            "text": "Glad to hear it. A short read can help you keep that calm going.",
+            "cta": "Browse the Calm & Culture Hub"
+          },
+          "bright": {
+            "text": "Small, steady habits can help an okay day stay that way.",
+            "cta": "Read about self-care habits"
+          },
+          "cloudy": {
+            "text": "Low days happen to everyone. Noticing how you feel is already a good first step.",
+            "cta": "Read about emotional awareness"
+          },
+          "rainy": {
+            "text": "A few slow breaths may help your body settle a little.",
+            "cta": "Start guided breathing"
+          },
+          "stormy": {
+            "text": "You don't have to handle this alone. A grounding exercise can help you come back to the present moment.",
+            "cta": "Try a grounding exercise",
+            "secondary": "Find support you can reach",
+            "urgent": "In immediate danger? See urgent help guidance."
+          }
+        },
+        "reset": "Choose a different feeling"
+      },
+      "sos": {
+        "eyebrow": "Need support now?",
+        "title": "Take a pause, one step at a time",
+        "text": "Simple breathing and grounding exercises, plus clear guidance on where to find urgent help."
+      },
+      "breathing": {
+        "eyebrow": "One-minute reset",
+        "title": "Breathe with the circle",
+        "text": "In for 4 seconds, out for 6. There's no breath-holding, and you can stop anytime.",
+        "inhale": "Breathe in",
+        "exhale": "Breathe out",
+        "still": "Breathe slowly",
+        "cta": "Start guided breathing"
+      },
+      "encouragement": {
+        "eyebrow": "Today's reminder",
+        "next": "Show another reminder",
+        "messages": [
+          "Rest is part of progress, not a break from it.",
+          "You can take things one small step at a time.",
+          "Asking for help is a skill, not a weakness.",
+          "Your worth isn't measured by a grade.",
+          "A few slow breaths can be a small reset.",
+          "Try being as kind to yourself as you would be to a good friend."
+        ]
+      },
+      "tools": {
+        "eyebrow": "Your toolkit",
+        "title": "Everything in one place"
+      },
+      "featured": {
+        "eyebrow": "From the Calm & Culture Hub",
+        "title": "Read something calming",
+        "all": "See all articles"
+      }
     }
   },
   "sos": {
@@ -131,7 +226,8 @@
       "start": "Start",
       "pause": "Pause",
       "resume": "Resume",
-      "reset": "Reset",
+      "reset": "Restart",
+      "progressLabel": "Progress through this breath",
       "calmVisual": "Still visual (no movement)",
       "calmVisualHint": "Turned on automatically if your device is set to reduce motion. The text and countdown still guide you."
     },
@@ -167,7 +263,14 @@
       "back": "Back",
       "next": "Next",
       "finish": "Finish",
-      "restart": "Start again"
+      "restart": "Start again",
+      "tapHint": "If it helps, tap a circle each time you notice something. It's only for you, and nothing is saved.",
+      "noticed": "Noticed {count} of {total}",
+      "mark": "Noticed item {n}"
+    },
+    "video": {
+      "title": "Rest your eyes",
+      "description": "If breathing exercises don't feel right just now, you can simply watch still water for a moment."
     },
     "checkIn": {
       "title": "Emotional check-in",
@@ -469,6 +572,30 @@
       "description": "Short, practical articles on common challenges in university life, with self-care ideas and clearly marked sources. Read at your own pace.",
       "note": "Educational content only, not therapy or medical treatment."
     },
+    "featured": {
+      "eyebrow": "Featured read",
+      "cta": "Read the article"
+    },
+    "quickCalm": {
+      "title": "Quick calm",
+      "description": "Short ways in, depending on what you need right now.",
+      "items": {
+        "breathing": { "title": "Breathing", "text": "A guided, gentle breathing pace. No breath-holding." },
+        "mindfulness": { "title": "Mindfulness", "text": "Come back to the present with the 5-4-3-2-1 senses exercise." },
+        "stress": { "title": "Stress", "text": "Understand everyday stress and ways to ease it." },
+        "sleep": { "title": "Sleep", "text": "Routines that may help you rest better during term." },
+        "university": { "title": "University life", "text": "Exams, deadlines, and studying without letting worry take over." },
+        "support": { "title": "Emotional support", "text": "Why connection matters, and how to reach out." }
+      }
+    },
+    "watch": {
+      "title": "Watch and breathe",
+      "description": "Short, quiet nature clips. Nothing loads or plays until you press play."
+    },
+    "topics": {
+      "title": "Browse by topic"
+    },
+    "libraryTitle": "All articles",
     "search": {
       "label": "Search articles",
       "placeholder": "Search by title or topic, e.g. sleep, exams",
@@ -1016,7 +1143,7 @@
         "id": "storage",
         "title": "6. Browser storage and cookies",
         "body": [
-          "MindEase does not use local storage, session storage, or other browser databases. It sets no third-party cookies, and the website's fonts are served from MindEase's own server rather than from an external font service.",
+          "MindEase does not use local storage, session storage, or other browser databases. It sets no third-party cookies, and the website's fonts, photos and videos are served from MindEase's own server rather than from external services. Videos are only downloaded after you press play.",
           "MindEase uses one first-party cookie, described in the table below. It is sent to the server with each page request so that the site opens in your chosen language, and your browser also reads it to keep that language when you use Back or Forward. It is not used for tracking or advertising.",
           "If you never use the language switcher, this cookie is not created. You can delete it at any time in your browser settings; the site will then choose the language from your browser's language setting."
         ],

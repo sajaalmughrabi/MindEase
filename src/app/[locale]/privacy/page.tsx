@@ -7,12 +7,13 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { fill } from "@/lib/format";
 import { localizedHref } from "@/lib/navigation";
 import { Container } from "@/components/ui/Container";
+import { HeroBackdrop } from "@/components/media/HeroBackdrop";
 
 /**
  * Date this policy was last reviewed against the implementation.
  * Update it whenever data handling changes (hosting provider, cookies, storage, forms, analytics).
  */
-const LAST_UPDATED = "2026-11-25";
+const LAST_UPDATED = "2026-11-28";
 
 function formatDate(locale: Locale, iso: string): string {
   return new Intl.DateTimeFormat(locale === "ar" ? "ar-JO-u-nu-latn" : "en-GB", {
@@ -42,11 +43,8 @@ export default async function PrivacyPage({ params }: PageProps<"/[locale]/priva
 
   return (
     <>
-      <section aria-labelledby="privacy-title" className="relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_60%_at_90%_0%,rgb(143_175_157/0.2),transparent_70%)] rtl:-scale-x-100"
-        />
+      <section aria-labelledby="privacy-title" className="relative isolate overflow-hidden">
+        <HeroBackdrop photo="fernLeaves" locale={locale} />
         <Container className="relative py-14 sm:py-20">
           <p className="text-sm font-semibold text-sage-ink ltr:uppercase ltr:tracking-[0.14em]">{t.intro.eyebrow}</p>
           <h1 id="privacy-title" className="mt-3 text-4xl font-semibold leading-tight text-teal sm:text-5xl ltr:tracking-tight">

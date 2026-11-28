@@ -29,7 +29,8 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
   const sectionLinks = navItems.filter((item) => item.key !== "home" && item.key !== "about");
 
   return (
-    <footer className="mt-auto bg-teal text-cream">
+    // On phones the floating tab bar sits over the bottom of the page: extend the footer behind it.
+    <footer className="mt-auto bg-teal pb-[calc(5.5rem+env(safe-area-inset-bottom))] text-cream lg:pb-0">
       <Container className="grid gap-12 py-14 sm:py-16 md:grid-cols-[1.4fr_1fr_1fr]">
         <div className="max-w-sm">
           <Logo href={href("")} label={dict.header.homeLabel} tone="light" />

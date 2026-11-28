@@ -9,6 +9,8 @@ import { localizedHref } from "@/lib/navigation";
 import { toCardData } from "@/lib/library-cards";
 import { ARTICLE_SLUGS, getLocalizedArticle, isArticleSlug, librarySources } from "@/content/library";
 import { Container } from "@/components/ui/Container";
+import { Photo } from "@/components/media/Photo";
+import { categoryPhotos } from "@/content/media";
 import { ArticleCard } from "@/components/library/ArticleCard";
 import { categoryIcons } from "@/components/library/categoryIcons";
 import { SupportLinks, UrgentAndDisclaimer } from "@/components/library/SupportPanel";
@@ -83,6 +85,16 @@ export default async function ArticlePage({ params }: PageProps<"/[locale]/calm-
       <Container className="grid gap-10 pb-16 pt-8 lg:grid-cols-[minmax(0,1fr)_17rem] lg:gap-14">
         <article aria-labelledby="article-title" className="min-w-0">
           <header>
+            <div className="relative mb-6 aspect-[16/8] overflow-hidden rounded-[1.75rem] bg-mint shadow-soft sm:aspect-[16/7]">
+              <Photo
+                id={categoryPhotos[article.category]}
+                locale={locale}
+                sizes="(min-width: 1152px) 760px, 100vw"
+                priority
+                className="animate-fade-in"
+              />
+              <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-teal-deep/30 to-transparent" />
+            </div>
             <div className="flex flex-wrap items-center gap-3 text-sm">
               <span className="inline-flex items-center gap-2 rounded-full bg-mint px-3 py-1 font-semibold text-teal">
                 <CategoryIcon aria-hidden="true" className="size-4" />

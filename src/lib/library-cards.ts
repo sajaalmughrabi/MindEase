@@ -2,6 +2,7 @@ import type { Locale } from "@/i18n/config";
 import type { Dictionary } from "@/i18n/dictionaries";
 import type { LocalizedArticle } from "@/content/library";
 import type { BrowserArticle } from "@/components/library/LibraryBrowser";
+import { categoryPhotos, photos } from "@/content/media";
 import { fill } from "./format";
 import { localizedHref } from "./navigation";
 
@@ -16,5 +17,6 @@ export function toCardData(locale: Locale, t: Dictionary["calmHub"], a: Localize
     summary: a.content.summary,
     keywords: a.content.keywords,
     minutesLabel: fill(t.card.minutes, { minutes: a.readingMinutes }),
+    image: photos[categoryPhotos[a.category]].image,
   };
 }

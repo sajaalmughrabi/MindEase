@@ -7,6 +7,7 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { localizedHref } from "@/lib/navigation";
 import { stressSources } from "@/content/sources";
 import { Container } from "@/components/ui/Container";
+import { HeroBackdrop } from "@/components/media/HeroBackdrop";
 import { SourcesList } from "@/components/ui/SourcesList";
 import { StressCheck } from "@/components/stress/StressCheck";
 import { StressSafetyNotice } from "@/components/stress/StressSafetyNotice";
@@ -33,11 +34,8 @@ export default async function StressCheckPage({ params }: PageProps<"/[locale]/s
   return (
     <>
       {/* Introduction */}
-      <section aria-labelledby="stress-title" className="relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_60%_at_90%_0%,rgb(143_175_157/0.2),transparent_70%)] rtl:-scale-x-100"
-        />
+      <section aria-labelledby="stress-title" className="relative isolate overflow-hidden">
+        <HeroBackdrop photo="cirrusSky" locale={locale} />
         <Container className="relative py-14 sm:py-20">
           <p className="text-sm font-semibold text-sage-ink ltr:uppercase ltr:tracking-[0.14em]">{t.intro.eyebrow}</p>
           <h1

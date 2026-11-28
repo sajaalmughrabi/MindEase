@@ -5,6 +5,8 @@ import { isLocale, localeDirection, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
+import { BottomNav } from "@/components/layout/BottomNav";
+import { localizedHref, tabItems } from "@/lib/navigation";
 import "../globals.css";
 
 const inter = Inter({
@@ -22,6 +24,8 @@ const plexArabic = IBM_Plex_Sans_Arabic({
 
 export const viewport: Viewport = {
   themeColor: "#F7F5EF",
+  // Lets the app shell draw edge to edge; safe-area insets keep content clear of notches.
+  viewportFit: "cover",
 };
 
 export function generateStaticParams() {
@@ -62,6 +66,15 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
           {children}
         </main>
         <SiteFooter locale={locale} dict={dict} />
+        <BottomNav
+          label={dict.header.tabBar}
+          homeHref={localizedHref(locale, "")}
+          items={tabItems.map((item) => ({
+            key: item.key,
+            href: localizedHref(locale, item.path),
+            label: dict.header.tabs[item.key],
+          }))}
+        />
       </body>
     </html>
   );

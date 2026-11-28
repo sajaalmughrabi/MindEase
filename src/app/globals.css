@@ -9,6 +9,7 @@
   --color-mint: #e7f0ea;
   /* Darker sage for small text: meets WCAG AA 4.5:1 on cream, mint and white. */
   --color-sage-ink: #4a6e5c;
+  --color-charcoal: #2c3533;
 
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-arabic: var(--font-plex-arabic), ui-sans-serif, system-ui, sans-serif;
@@ -18,6 +19,78 @@
 
   --animate-fade-up: fade-up 0.8s cubic-bezier(0.2, 0.7, 0.2, 1) both;
   --animate-breathe: breathe 8s ease-in-out infinite;
+  /* 10 s cycle = 4 s in + 6 s out, the "steady" pace of the SOS breathing exercise. */
+  --animate-breathe-guide: breathe-guide 10s ease-in-out infinite;
+  --animate-breathe-in-label: breathe-in-label 10s linear infinite;
+  --animate-breathe-out-label: breathe-out-label 10s linear infinite;
+  --animate-drift: drift 14s ease-in-out infinite;
+  --animate-pop: pop 0.35s cubic-bezier(0.2, 0.7, 0.2, 1.2) both;
+  --animate-fade-in: fade-in 0.45s ease-out both;
+
+  @keyframes breathe-guide {
+    0%,
+    100% {
+      transform: scale(0.62);
+    }
+    40% {
+      transform: scale(1);
+    }
+  }
+
+  @keyframes breathe-in-label {
+    0%,
+    36% {
+      opacity: 1;
+    }
+    40%,
+    96% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes breathe-out-label {
+    0%,
+    36% {
+      opacity: 0;
+    }
+    40%,
+    96% {
+      opacity: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+
+  @keyframes drift {
+    0%,
+    100% {
+      transform: translate3d(0, 0, 0);
+    }
+    50% {
+      transform: translate3d(0, -10px, 0);
+    }
+  }
+
+  @keyframes pop {
+    from {
+      transform: scale(0.85);
+      opacity: 0.4;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
 
   @keyframes fade-up {
     from {
@@ -51,6 +124,33 @@ html {
 
 body {
   font-family: var(--font-sans);
+  /* Keep content clear of rounded corners / notches in landscape (viewport-fit=cover). */
+  padding-left: env(safe-area-inset-left);
+  padding-right: env(safe-area-inset-right);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Hide scrollbars on horizontal card rails while keeping them scrollable. */
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+/*
+ * Scroll-reveal: cards ease in as they enter the viewport. CSS-only progressive enhancement:
+ * browsers without scroll-driven animations (or visitors who prefer reduced motion) simply see
+ * the content, so nothing can stay hidden.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .reveal {
+      animation: fade-up linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 35%;
+    }
+  }
 }
 
 /* Arabic pages use IBM Plex Sans Arabic with slightly more generous leading */
@@ -73,6 +173,12 @@ html[lang="ar"] body {
 /* Keep in-page anchors clear of the sticky header */
 [id] {
   scroll-margin-top: 6rem;
+}
+
+@media print {
+  .print-hidden {
+    display: none !important;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

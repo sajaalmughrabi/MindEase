@@ -1,7 +1,8 @@
 "use client";
 
+import Image, { type StaticImageData } from "next/image";
 import { useId, useMemo, useRef, useState } from "react";
-import { Search, X } from "lucide-react";
+import { Check, LayoutGrid, Search, X } from "lucide-react";
 import type { CategoryId } from "@/content/library/types";
 import { matchesQuery, normalizeForSearch } from "@/lib/search";
 import { plural, type PluralForms } from "@/lib/plural";
@@ -15,8 +16,9 @@ export interface BrowserArticle extends ArticleCardData {
 interface LibraryBrowserProps {
   locale: string;
   articles: BrowserArticle[];
-  categories: { id: CategoryId; label: string }[];
+  categories: { id: CategoryId; label: string; image: StaticImageData }[];
   labels: {
+    topicsTitle: string;
     searchLabel: string;
     searchPlaceholder: string;
     clearSearch: string;
@@ -28,6 +30,14 @@ interface LibraryBrowserProps {
     reset: string;
     read: string;
   };
+}
+
+function SelectedMark() {
+  return (
+    <span aria-hidden="true" className="absolute end-2 top-2 inline-flex size-6 animate-pop items-center justify-center rounded-full bg-cream text-teal shadow-soft">
+      <Check className="size-4" strokeWidth={3} />
+    </span>
+  );
 }
 
 /**
@@ -55,14 +65,20 @@ export function LibraryBrowser({ locale, articles, categories, labels }: Library
     .filter(({ article, haystack }) => (category === "all" || article.category === category) && matchesQuery(haystack, normalizedQuery))
     .map(({ article }) => article);
 
+  // Select a topic and bring its tile fully into view inside the rail (no page jump).
+  const choose = (next: CategoryId | "all", tileEl: HTMLElement) => {
+    setCategory(next);
+    tileEl.scrollIntoView({ block: "nearest", inline: "nearest" });
+  };
+
   const reset = () => {
     setQuery("");
     setCategory("all");
   };
 
-  const chip = (active: boolean) =>
-    `inline-flex min-h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-full border px-4 py-2 text-sm font-medium transition-colors ${
-      active ? "border-teal bg-teal text-cream" : "border-sage/40 bg-white/70 text-teal hover:border-sage hover:bg-mint/60"
+  const tile = (active: boolean) =>
+    `group relative isolate flex h-24 w-36 shrink-0 snap-start flex-col overflow-hidden rounded-2xl p-3 shadow-soft transition-all duration-300 active:scale-95 lg:w-auto ${
+      active ? "ring-3 ring-teal ring-offset-2 ring-offset-cream" : "hover:-translate-y-0.5 hover:shadow-lift"
     }`;
 
   return (
@@ -83,7 +99,7 @@ export function LibraryBrowser({ locale, articles, categories, labels }: Library
             placeholder={labels.searchPlaceholder}
             aria-controls={resultsId}
             autoComplete="off"
-            className="h-12 w-full rounded-full border border-sage/40 bg-white ps-12 pe-12 text-base text-teal placeholder:text-teal/70 focus:border-teal focus:outline-2 focus:outline-offset-2 focus:outline-teal [&::-webkit-search-cancel-button]:hidden"
+            className="h-12 w-full rounded-full border border-sage/40 bg-white ps-12 pe-12 text-base text-teal placeholder:text-teal/80 focus:border-teal focus:outline-2 focus:outline-offset-2 focus:outline-teal [&::-webkit-search-cancel-button]:hidden"
           />
           {query && (
             <button
@@ -102,22 +118,30 @@ export function LibraryBrowser({ locale, articles, categories, labels }: Library
         </div>
       </div>
 
-      {/* Category filters */}
-      {/* One scrollable row on small screens, wrapping rows from sm up. */}
+      {/* Topic filters: photo tiles in a swipeable rail (scrollbar hidden, still scrollable by
+          touch, trackpad and keyboard focus); a grid on large screens. */}
+      <h3 className="mt-8 text-sm font-semibold text-teal">{labels.topicsTitle}</h3>
       <div
         role="group"
         aria-label={labels.filterLabel}
-        className="-mx-4 mt-6 flex gap-2 overflow-x-auto px-4 pb-2 [scrollbar-width:thin] sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
+        className="scrollbar-none -mx-4 mt-3 flex snap-x gap-2.5 overflow-x-auto scroll-px-4 px-4 pb-1 sm:-mx-6 sm:scroll-px-6 sm:px-6 lg:mx-0 lg:grid lg:grid-cols-9 lg:overflow-visible lg:px-0"
       >
-        <button type="button" aria-pressed={category === "all"} onClick={() => setCategory("all")} className={chip(category === "all")}>
-          {labels.all}
+        <button type="button" aria-pressed={category === "all"} onClick={(e) => choose("all", e.currentTarget)} className={tile(category === "all")}>
+          <span aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(120%_100%_at_0%_0%,#3a6b66,var(--color-teal-deep))]" />
+          <LayoutGrid aria-hidden="true" className="absolute start-3 top-3 size-5 text-mint" />
+          <span className="relative mt-auto line-clamp-2 text-start text-xs font-semibold leading-snug text-cream">{labels.all}</span>
+          {category === "all" && <SelectedMark />}
         </button>
-        {categories.map(({ id, label }) => {
+        {categories.map(({ id, label, image }) => {
           const Icon = categoryIcons[id];
+          const selected = category === id;
           return (
-            <button key={id} type="button" aria-pressed={category === id} onClick={() => setCategory(id)} className={chip(category === id)}>
-              <Icon aria-hidden="true" className="size-4" />
-              {label}
+            <button key={id} type="button" aria-pressed={selected} onClick={(e) => choose(id, e.currentTarget)} className={tile(selected)}>
+              <Image src={image} alt="" fill sizes="144px" placeholder="blur" className="object-cover transition-transform duration-700 group-hover:scale-110" />
+              <span aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-teal-deep/90 via-teal-deep/35 to-transparent" />
+              <Icon aria-hidden="true" className="absolute start-3 top-3 size-5 text-cream drop-shadow" />
+              <span className="relative mt-auto line-clamp-2 text-start text-xs font-semibold leading-snug text-cream">{label}</span>
+              {selected && <SelectedMark />}
             </button>
           );
         })}
@@ -131,7 +155,7 @@ export function LibraryBrowser({ locale, articles, categories, labels }: Library
         <ul className="mt-4 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {visible.map((article) => (
             <li key={article.slug}>
-              <ArticleCard article={article} readLabel={labels.read} />
+              <ArticleCard article={article} readLabel={labels.read} headingLevel="h3" />
             </li>
           ))}
         </ul>

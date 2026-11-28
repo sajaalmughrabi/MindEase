@@ -8,6 +8,7 @@ import { fill } from "@/lib/format";
 import { localizedHref } from "@/lib/navigation";
 import { GROUP_ORDER, VERIFIED_ON, referralServices, referralSources } from "@/content/referral";
 import { Container } from "@/components/ui/Container";
+import { HeroBackdrop } from "@/components/media/HeroBackdrop";
 import { SourcesList } from "@/components/ui/SourcesList";
 import { ServiceCard } from "@/components/referral/ServiceCard";
 
@@ -55,11 +56,8 @@ export default async function ReferralPage({ params }: PageProps<"/[locale]/refe
   return (
     <>
       {/* Introduction + emergency */}
-      <section aria-labelledby="referral-title" className="relative overflow-hidden">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[radial-gradient(55%_60%_at_90%_0%,rgb(143_175_157/0.2),transparent_70%)] rtl:-scale-x-100"
-        />
+      <section aria-labelledby="referral-title" className="relative isolate overflow-hidden">
+        <HeroBackdrop photo="meadow" locale={locale} />
         <Container className="relative grid gap-10 py-14 sm:py-20 lg:grid-cols-[1.3fr_1fr] lg:items-start">
           <div>
             <p className="text-sm font-semibold text-sage-ink ltr:uppercase ltr:tracking-[0.14em]">{t.intro.eyebrow}</p>

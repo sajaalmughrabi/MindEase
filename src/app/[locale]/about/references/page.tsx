@@ -9,6 +9,7 @@ import { localizedHref, navItems } from "@/lib/navigation";
 import { KIND_ORDER, references, type SitePage } from "@/content/references";
 import { getLocalizedArticle } from "@/content/library";
 import { Container } from "@/components/ui/Container";
+import { MediaCredits } from "@/components/media/MediaCredits";
 import { ApaCitation } from "@/components/references/ApaCitation";
 
 export async function generateMetadata({ params }: PageProps<"/[locale]/about/references">): Promise<Metadata> {
@@ -145,6 +146,8 @@ export default async function ReferencesPage({ params }: PageProps<"/[locale]/ab
             </section>
           );
         })}
+
+        <MediaCredits t={dict.media} />
 
         <Link
           href={href("/about")}

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Anchor, Footprints, HeartHandshake, Info, Wind } from "lucide-react";
+import { Anchor, Eye, Footprints, HeartHandshake, Info, Wind } from "lucide-react";
+import { Video } from "@/components/media/Video";
 import { isLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { localizedHref } from "@/lib/navigation";
@@ -37,18 +38,29 @@ export async function generateMetadata({ params }: PageProps<"/[locale]/sos">): 
 export default async function SosPage({ params }: PageProps<"/[locale]/sos">) {
   const { locale } = await params;
   if (!isLocale(locale)) notFound();
-  const { sos } = await getDictionary(locale);
+  const { sos, media } = await getDictionary(locale);
 
   const toc = (Object.keys(IDS) as (keyof typeof IDS)[]).map((key) => ({ id: IDS[key], label: sos.toc[key] }));
 
   return (
     <>
-      <SosIntro t={sos.intro} toc={toc} urgentId={IDS.urgent} />
+      <SosIntro t={sos.intro} toc={toc} urgentId={IDS.urgent} locale={locale} />
 
-      <Container className="space-y-8 pb-20 sm:space-y-10 sm:pb-28">
-        <SosSection id={IDS.breathing} icon={Wind} title={sos.breathing.title} description={sos.breathing.description}>
-          <BreathingExercise t={sos.breathing} />
-        </SosSection>
+      <Container className="space-y-8 pb-16 pt-10 sm:space-y-10 sm:pb-24 sm:pt-14">
+        <section id={IDS.breathing} aria-labelledby={`${IDS.breathing}-title`} className="reveal">
+          <div className="mb-5 flex items-start gap-4">
+            <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-2xl bg-teal text-mint shadow-soft">
+              <Wind aria-hidden="true" className="size-6" strokeWidth={1.75} />
+            </span>
+            <div>
+              <h2 id={`${IDS.breathing}-title`} className="text-2xl font-semibold text-teal sm:text-3xl ltr:tracking-tight">
+                {sos.breathing.title}
+              </h2>
+              <p className="mt-1.5 max-w-2xl leading-relaxed text-teal/80">{sos.breathing.description}</p>
+            </div>
+          </div>
+          <BreathingExercise t={sos.breathing} titleId={`${IDS.breathing}-title`} />
+        </section>
 
         <div className="grid gap-8 sm:gap-10 lg:grid-cols-2">
           <SosSection
@@ -60,9 +72,20 @@ export default async function SosPage({ params }: PageProps<"/[locale]/sos">) {
             <GroundingExercise t={sos.grounding} />
           </SosSection>
 
-          <SosSection id={IDS.checkIn} icon={HeartHandshake} title={sos.checkIn.title}>
-            <EmotionCheckIn t={sos.checkIn} urgentHref={`#${IDS.urgent}`} />
-          </SosSection>
+          <div className="space-y-8 sm:space-y-10">
+            <SosSection id={IDS.checkIn} icon={HeartHandshake} title={sos.checkIn.title}>
+              <EmotionCheckIn t={sos.checkIn} urgentHref={`#${IDS.urgent}`} />
+            </SosSection>
+
+            <section aria-labelledby="sos-video-title" className="reveal">
+              <h2 id="sos-video-title" className="flex items-center gap-2 text-xl font-semibold text-teal">
+                <Eye aria-hidden="true" className="size-5 text-sage-ink" />
+                {sos.video.title}
+              </h2>
+              <p className="mb-4 mt-1.5 leading-relaxed text-teal/80">{sos.video.description}</p>
+              <Video id="calmLake" locale={locale} t={media} />
+            </section>
+          </div>
         </div>
 
         <SosSection
