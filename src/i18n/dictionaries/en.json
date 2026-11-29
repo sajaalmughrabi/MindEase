@@ -1069,6 +1069,7 @@
         "No analytics, advertising, or tracking tools.",
         "Stress Check answers and SOS Relief selections stay in your browser. They are not sent to MindEase or saved.",
         "One small cookie stores your language choice, and only if you use the language switcher.",
+        "To let MindEase work offline, your browser keeps copies of the pages you visit (and of the Home and SOS Relief pages) on your device. These copies contain no answers or personal information.",
         "Like any website, the server that delivers MindEase receives standard technical information when your browser requests a page."
       ]
     },
@@ -1143,7 +1144,8 @@
         "id": "storage",
         "title": "6. Browser storage and cookies",
         "body": [
-          "MindEase does not use local storage, session storage, or other browser databases. It sets no third-party cookies, and the website's fonts, photos and videos are served from MindEase's own server rather than from external services. Videos are only downloaded after you press play.",
+          "MindEase does not use session storage or browser databases such as IndexedDB. It uses local storage for one thing only: if you dismiss the suggestion to install the app, your browser remembers the date (under the name \"mindease:install-dismissed\") so that the suggestion does not appear again for 30 days. MindEase sets no third-party cookies, and the website's fonts, photos and videos are served from MindEase's own server rather than from external services. Videos are only downloaded after you press play.",
+          "To work offline, MindEase uses a service worker, a small script that runs in your browser. It saves copies of the pages you open (and, in the background, the Home and SOS Relief pages in your language), together with the website's code, styles, fonts and some photos, in your browser's cache on your device. These copies are the same public pages anyone can see: they never include your Stress Check answers, SOS Relief selections, search words or anything else you enter, and they are not sent anywhere. Videos are not saved for offline use.",
           "MindEase uses one first-party cookie, described in the table below. It is sent to the server with each page request so that the site opens in your chosen language, and your browser also reads it to keep that language when you use Back or Forward. It is not used for tracking or advertising.",
           "If you never use the language switcher, this cookie is not created. You can delete it at any time in your browser settings; the site will then choose the language from your browser's language setting."
         ],
@@ -1155,7 +1157,7 @@
         "body": [
           "To deliver a web page, the server must receive your browser's request, which includes technical information such as your IP address, the address of the page, the time, and your browser type. MindEase's own code does not save this information to a database or send it to analytics services.",
           "However, the hosting provider that runs the website may record this kind of information in server logs, for example for operation and security. Such logs are handled under the provider's own policies and retention periods, which MindEase does not control.",
-          "At the time of writing, MindEase has not yet been published with a public hosting provider. When it is, this section will be updated to name the provider and link to its privacy information."
+          "MindEase is hosted on Vercel, which is the hosting provider described above. Vercel's handling of server logs is governed by its own privacy policy, published on Vercel's website. MindEase's code does not include Vercel's analytics or performance-measurement scripts."
         ],
         "list": []
       },
@@ -1184,6 +1186,8 @@
         "list": [
           "Stress Check answers and SOS Relief selections: kept only while the page is open, and cleared when you start again, refresh, or close it.",
           "Language cookie: up to 1 year, unless you delete it sooner in your browser settings.",
+          "Offline copies of pages and website files: kept on your device until newer versions replace them, until they are removed to make room (MindEase keeps only a limited number), or until you clear this site's data in your browser settings.",
+          "Install suggestion dismissal: kept until you clear this site's data. It is only used to hide the suggestion for 30 days.",
           "Server logs: kept, if at all, according to the hosting provider's policies. MindEase cannot promise that such logs will be deleted on request."
         ]
       },
@@ -1192,7 +1196,7 @@
         "title": "11. Security",
         "body": [
           "Because MindEase does not collect or store your answers, there is very little information about you that could be exposed. Even so, no website or internet connection can be guaranteed to be completely secure.",
-          "When published, MindEase is intended to be served over an encrypted connection (HTTPS). The language cookie contains only a language code. On shared or public devices, close the tab after use and consider using a private browsing window."
+          "MindEase is served over an encrypted connection (HTTPS). The language cookie contains only a language code. On shared or public devices, close the tab after use and consider using a private browsing window."
         ],
         "list": []
       },
@@ -1208,7 +1212,7 @@
         "id": "updates",
         "title": "13. Changes to this policy",
         "body": [
-          "This policy will be updated when the way MindEase handles information changes, for example when a hosting provider is chosen or a new feature is added. The \"Last updated\" date at the top shows when it was last revised."
+          "This policy will be updated when the way MindEase handles information changes, for example when the hosting arrangement changes or a new feature is added. The \"Last updated\" date at the top shows when it was last revised."
         ],
         "list": []
       },
@@ -1220,7 +1224,7 @@
         ],
         "list": [
           "Not using the language switcher, so the language cookie is never created, or deleting it at any time.",
-          "Blocking cookies or clearing this site's data in your browser settings. The site will still work.",
+          "Blocking cookies or clearing this site's data (including offline copies) in your browser settings. The site will still work.",
           "Using a private browsing window, especially on shared devices.",
           "Skipping any exercise or question. Every feature is optional."
         ]
@@ -1245,5 +1249,38 @@
     "privacy": "Privacy",
     "disclaimer": "For education and initial support only. Not a diagnostic or treatment service.",
     "rights": "MindEase"
+  },
+  "pwa": {
+    "banner": {
+      "title": "Install MindEase",
+      "text": "Add it to your home screen for quick, private access, even offline.",
+      "install": "Install",
+      "howTo": "How to install",
+      "dismiss": "Not now"
+    },
+    "footerButton": "Install the app",
+    "dialog": {
+      "title": "Install MindEase",
+      "intro": "Installing adds MindEase to your home screen. It opens in its own window, and pages you have visited, including SOS Relief, keep working without a connection.",
+      "install": "Install now",
+      "close": "Close",
+      "installedTitle": "MindEase is installed",
+      "installedText": "You can open it from your home screen or app list at any time.",
+      "iosTitle": "On iPhone or iPad",
+      "iosSteps": [
+        "Tap the Share button. In Safari it is at the bottom of the screen (at the top on iPad); in Chrome it is next to the address bar.",
+        "Scroll down and tap “Add to Home Screen”.",
+        "Tap “Add”. MindEase will appear on your home screen."
+      ],
+      "iosNote": "On older versions of iOS, only Safari can add apps to the home screen.",
+      "manualTitle": "In your browser",
+      "manualSteps": [
+        "Open your browser’s menu.",
+        "Choose “Install app” or “Add to Home screen”.",
+        "Confirm. MindEase will appear with your other apps."
+      ],
+      "manualNote": "Some browsers, such as Firefox on computers, cannot install web apps. You can bookmark MindEase instead.",
+      "privacy": "Installing creates no account and shares no information. Saved pages stay on this device; you can delete them by clearing this site’s data in your browser settings."
+    }
   }
 }

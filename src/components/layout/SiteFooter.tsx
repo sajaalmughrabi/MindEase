@@ -5,6 +5,7 @@ import type { Dictionary } from "@/i18n/dictionaries";
 import { localizedHref, navItems } from "@/lib/navigation";
 import { Logo } from "@/components/brand/Logo";
 import { Container } from "@/components/ui/Container";
+import { InstallAppButton } from "@/components/pwa/InstallAppButton";
 
 interface SiteFooterProps {
   locale: Locale;
@@ -58,6 +59,7 @@ export function SiteFooter({ locale, dict }: SiteFooterProps) {
             <FooterLink href={href("/about")}>{dict.footer.about}</FooterLink>
             <FooterLink href={href("/about#references")}>{dict.footer.references}</FooterLink>
             <FooterLink href={href("/privacy")}>{dict.footer.privacy}</FooterLink>
+            <InstallAppButton labels={dict.pwa} />
           </ul>
         </nav>
       </Container>

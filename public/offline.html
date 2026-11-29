@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#F7F5EF">
+<meta name="robots" content="noindex">
+<title>MindEase · Offline</title>
+<!--
+  Offline fallback, shown by the service worker (public/sw.js) when a page cannot be loaded and
+  no saved copy exists. Fully self-contained (no build files, fonts or network requests) so it
+  always renders. The language follows the address that was requested, like the rest of the site.
+-->
+<style>
+  :root { color-scheme: light; --sage: #8faf9d; --teal: #254d4a; --teal-deep: #1b3a38; --cream: #f7f5ef; --mint: #e7f0ea; --sage-ink: #4a6e5c; }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0; min-height: 100vh; min-height: 100dvh; background: var(--cream); color: var(--teal);
+    font: 16px/1.6 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, sans-serif;
+    padding: max(1.5rem, env(safe-area-inset-top)) max(1rem, env(safe-area-inset-right)) max(1.5rem, env(safe-area-inset-bottom)) max(1rem, env(safe-area-inset-left));
+    display: flex; align-items: center; justify-content: center;
+  }
+  main { width: 100%; max-width: 28rem; text-align: center; }
+  .brand { display: inline-flex; align-items: center; gap: .6rem; font-weight: 600; font-size: 1.25rem; letter-spacing: -.01em; }
+  .brand svg { width: 2.5rem; height: 2.5rem; }
+  .brand b { color: var(--sage-ink); font-weight: 600; }
+  h1 { margin: 1.75rem 0 .5rem; font-size: 1.6rem; line-height: 1.3; }
+  p { margin: 0; color: rgb(37 77 74 / .85); }
+  .card { margin-top: 1.5rem; padding: 1.5rem 1.25rem; border-radius: 1.5rem; background: #fff; box-shadow: 0 1px 2px rgb(37 77 74 / .04), 0 8px 24px -12px rgb(37 77 74 / .18); border: 1px solid rgb(143 175 157 / .25); }
+  .breath { position: relative; width: 9rem; height: 9rem; margin: .25rem auto 1rem; display: grid; place-items: center; }
+  .breath span { position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 35% 30%, var(--mint), var(--sage)); animation: breathe 10s ease-in-out infinite; }
+  .breath em { position: relative; font-style: normal; font-weight: 600; color: var(--teal-deep); font-size: .95rem; }
+  @keyframes breathe { 0% { transform: scale(.6); } 40% { transform: scale(1); } 100% { transform: scale(.6); } }
+  @media (prefers-reduced-motion: reduce) { .breath span { animation: none; transform: scale(.85); } }
+  .actions { margin-top: 1.5rem; display: flex; flex-direction: column; gap: .75rem; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 3rem; padding: .75rem 1.25rem; border-radius: 999px; font: inherit; font-weight: 600; text-decoration: none; cursor: pointer; border: 0; }
+  .btn-primary { background: var(--teal); color: var(--cream); }
+  .btn-urgent { background: var(--mint); color: var(--teal-deep); border: 1px solid rgb(143 175 157 / .5); }
+  .btn:focus-visible, a:focus-visible { outline: 3px solid var(--sage); outline-offset: 3px; }
+  .saved { margin-top: 1.5rem; text-align: start; }
+  .saved h2 { font-size: 1rem; margin: 0 0 .5rem; }
+  .saved ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+  .saved a { display: flex; min-height: 2.75rem; align-items: center; padding: .5rem 1rem; border-radius: 1rem; background: rgb(231 240 234 / .7); color: var(--teal); font-weight: 500; text-decoration: none; }
+  .note { margin-top: 1.25rem; font-size: .875rem; color: var(--sage-ink); }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <div class="brand" dir="ltr" aria-label="MindEase">
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#254D4A"/><circle cx="20" cy="20" r="12.5" fill="none" stroke="#8FAF9D" stroke-width="1.6" opacity=".7"/><path d="M20 11.5c-5 3.4-6.8 7.6-5.2 11.6 1 2.4 3 3.6 5.2 3.6s4.2-1.2 5.2-3.6c1.6-4-.2-8.2-5.2-11.6Z" fill="#E7F0EA"/><path d="M20 15.5v13" stroke="#254D4A" stroke-width="1.4" stroke-linecap="round"/></svg>
+    <span aria-hidden="true">Mind<b>Ease</b></span>
+  </div>
+
+  <h1 data-t="title">You’re offline</h1>
+  <p data-t="lead">This page isn’t saved on your device yet. It will open again once you’re connected.</p>
+
+  <div class="card">
+    <div class="breath" aria-hidden="true"><span></span><em data-t="breathe">Breathe</em></div>
+    <p data-t="breatheText">While you wait, follow the circle: breathe in as it grows, and slowly out as it shrinks.</p>
+  </div>
+
+  <div class="actions">
+    <button type="button" class="btn btn-primary" id="retry" data-t="retry">Try again</button>
+    <a class="btn btn-urgent" href="tel:911" data-t="call">In an emergency, call 911</a>
+  </div>
+
+  <section class="saved" id="saved" hidden aria-labelledby="saved-title">
+    <h2 id="saved-title" data-t="savedTitle">Available offline</h2>
+    <ul id="saved-list"></ul>
+  </section>
+
+  <p class="note" data-t="note">Pages you have opened before are saved for offline use. Videos and links to other websites need a connection.</p>
+</main>
+
+<script>
+(function () {
+  var text = {
+    en: {
+      title: "You’re offline",
+      lead: "This page isn’t saved on your device yet. It will open again once you’re connected.",
+      breathe: "Breathe",
+      breatheText: "While you wait, follow the circle: breathe in as it grows, and slowly out as it shrinks.",
+      retry: "Try again",
+      call: "In an emergency, call 911",
+      savedTitle: "Available offline",
+      note: "Pages you have opened before are saved for offline use. Videos and links to other websites need a connection.",
+      doc: "MindEase · Offline"
+    },
+    ar: {
+      title: "أنت غير متصل بالإنترنت",
+      lead: "هذه الصفحة غير محفوظة على جهازك بعد، وستفتح من جديد عند عودة الاتصال.",
+      breathe: "تنفّس",
+      breatheText: "أثناء الانتظار، تابع الدائرة: خذ شهيقًا وهي تكبر، ثم أخرج الزفير ببطء وهي تصغر.",
+      retry: "إعادة المحاولة",
+      call: "في حالات الطوارئ، اتصل بـ 911",
+      savedTitle: "متاح دون اتصال",
+      note: "تُحفظ الصفحات التي فتحتها من قبل لاستخدامها دون اتصال. أما مقاطع الفيديو والروابط إلى مواقع أخرى فتحتاج إلى اتصال.",
+      doc: "MindEase · دون اتصال"
+    }
+  };
+  var pages = [
+    ["", { en: "Home", ar: "الرئيسية" }],
+    ["/sos", { en: "SOS Relief", ar: "الدعم الفوري" }],
+    ["/calm-hub", { en: "Calm & Culture Hub", ar: "مركز الهدوء والثقافة" }],
+    ["/stress-check", { en: "Stress Check", ar: "فحص الضغط النفسي" }],
+    ["/referral", { en: "Safe Referral", ar: "الإحالة الآمنة" }],
+    ["/about", { en: "About & References", ar: "عن المنصة والمراجع" }],
+    ["/privacy", { en: "Privacy", ar: "الخصوصية" }]
+  ];
+
+  function pickLocale() {
+    var first = location.pathname.split("/")[1];
+    if (first === "ar" || first === "en") return first;
+    var saved = document.cookie.match(/(?:^|;\s*)NEXT_LOCALE=(ar|en)/);
+    if (saved) return saved[1];
+    return /^ar\b/i.test(navigator.language || "") ? "ar" : "en";
+  }
+
+  var locale = pickLocale();
+  var t = text[locale];
+  document.documentElement.lang = locale;
+  document.documentElement.dir = locale === "ar" ? "rtl" : "ltr";
+  document.title = t.doc;
+  Array.prototype.forEach.call(document.querySelectorAll("[data-t]"), function (el) {
+    el.textContent = t[el.getAttribute("data-t")];
+  });
+
+  document.getElementById("retry").addEventListener("click", function () { location.reload(); });
+  window.addEventListener("online", function () { location.reload(); });
+
+  // List the main sections that are saved on this device, in the current language.
+  if (window.caches) {
+    caches.keys().then(function (names) {
+      var name = names.filter(function (n) { return n.indexOf("mindease-pages-") === 0; })[0];
+      return name ? caches.open(name).then(function (c) { return c.keys(); }) : [];
+    }).then(function (requests) {
+      var saved = requests.map(function (r) { return new URL(r.url).pathname; });
+      var list = document.getElementById("saved-list");
+      pages.forEach(function (p) {
+        var path = "/" + locale + p[0];
+        if (saved.indexOf(path) === -1) return;
+        var li = document.createElement("li");
+        var a = document.createElement("a");
+        a.href = path;
+        a.textContent = p[1][locale];
+        li.appendChild(a);
+        list.appendChild(li);
+      });
+      if (list.children.length) document.getElementById("saved").hidden = false;
+    }).catch(function () {});
+  }
+})();
+</script>
+</body>
+</html>

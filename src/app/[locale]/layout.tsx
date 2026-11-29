@@ -6,6 +6,8 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { BottomNav } from "@/components/layout/BottomNav";
+import { InstallBanner } from "@/components/pwa/InstallBanner";
+import { ServiceWorkerRegistrar } from "@/components/pwa/ServiceWorkerRegistrar";
 import { localizedHref, tabItems } from "@/lib/navigation";
 import "../globals.css";
 
@@ -21,6 +23,10 @@ const plexArabic = IBM_Plex_Sans_Arabic({
   weight: ["400", "500", "600", "700"],
   display: "swap",
 });
+
+/** Read by src/components/pwa/install-store.ts. Static text, no user data. */
+const INSTALL_CAPTURE_SCRIPT =
+  'addEventListener("beforeinstallprompt",function(e){e.preventDefault();window.__mindeaseInstallPrompt=e});';
 
 export const viewport: Viewport = {
   themeColor: "#F7F5EF",
@@ -40,6 +46,10 @@ export async function generateMetadata({ params }: LayoutProps<"/[locale]">): Pr
     title: { default: dict.meta.title, template: `%s · ${dict.meta.title}` },
     description: dict.meta.description,
     alternates: { languages: Object.fromEntries(locales.map((l) => [l, `/${l}`])) },
+    applicationName: "MindEase",
+    // iPhone/iPad home-screen app: opens without Safari's address bar. "default" keeps dark
+    // status-bar text on a light bar, matching the cream header (content stays below it).
+    appleWebApp: { capable: true, title: "MindEase", statusBarStyle: "default" },
   };
 }
 
@@ -55,6 +65,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
       className={`${inter.variable} ${plexArabic.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-cream text-teal">
+        {/* Keeps the browser's install offer if it arrives before the app's scripts load. */}
+        <script dangerouslySetInnerHTML={{ __html: INSTALL_CAPTURE_SCRIPT }} />
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:start-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-teal focus:px-5 focus:py-2.5 focus:text-cream"
@@ -75,6 +87,8 @@ export default async function LocaleLayout({ children, params }: LayoutProps<"/[
             label: dict.header.tabs[item.key],
           }))}
         />
+        <InstallBanner labels={dict.pwa} />
+        <ServiceWorkerRegistrar locale={locale} />
       </body>
     </html>
   );
